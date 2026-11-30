@@ -1286,7 +1286,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v5c8799caa3"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v09d28ca7c3"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2411,6 +2411,7 @@ $("rc-start").onclick = async () => {
     if (!c.repState){ if (!$("rc-mystate").value) throw new Error("Pick your own state first."); rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) }; }
     if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
     if (rcNeed() && !$("rc-ok").checked) throw new Error("Ask him first. Check the box after he says yes.");
+    if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
     if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
     const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, consent: rcNeed() ? $("rc-ok").checked : undefined });
@@ -3802,6 +3803,8 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   $("res-farmer").textContent = ((game && game.checkpoint) || checkpoint ? "Checkpoint · " : "") + "Call with " + state.farmerName + (review && at ? " · " + when(at) : "") + (!review && state.callPlayName ? " · " + state.callPlayName : "");
   $("again-btn").hidden = !!review; $("res-done").textContent = review ? "Back" : "Done";
   $("res-log").innerHTML = (transcript || []).map((m) => `<div class="msg ${m.role==="rep" ? "rep" : isCoach(m.text) ? "farmer coach" : "farmer"}"><span class="who">${m.role==="rep" ? "You" : m.role==="unsure" ? "Not sure who" : isCoach(m.text) ? "Coach" : esc(state.farmerName.split(" ")[0])}</span>${esc(m.text.replace(/^Coach:\s*/i,""))}</div>`).join("");
+  // Real calls: how sure the coach is about who said what (its own estimate).
+  if (grade && typeof grade.speaker_confidence === "number" && transcript && transcript.length) $("res-log").insertAdjacentHTML("afterbegin", `<p class="sub" id="res-speakers">Who said what is the coach\u2019s best reading of the recording: ${Math.round(grade.speaker_confidence * 100)}% sure by its own estimate.${grade.speaker_note ? " " + esc(grade.speaker_note) : ""}</p>`);
   $("res-scene-card").hidden = !(review && scene && scene.name);
   if (review && scene && scene.name) $("res-scene-card").innerHTML = sceneCard(scene);
   $("res-score").textContent = overall; $("res-summary").textContent = grade.spoken_summary;
