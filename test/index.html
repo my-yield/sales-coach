@@ -1079,12 +1079,12 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="wrap lessontop briefTop"><button class="linkbtn" id="rc-x" type="button">‹ Back</button><div style="font-weight:800">Record a real call</div></div>
   <div class="wrap" style="flex:1;padding-bottom:60px">
     <div class="card" id="rc-setup" style="margin-top:8px">
-      <p class="sub" style="margin:0 0 12px">Open this on your laptop. Call the grower from your iPhone with the phone <b>at your ear, not on speaker</b>. The laptop records <b>your side only</b>, then the coach grades it.</p>
+      <p class="sub" style="margin:0 0 12px">Open this on your laptop. Put your <b>iPhone on speaker next to the laptop</b>. The laptop records <b>both sides</b>, then the coach grades your side.</p>
       <div class="field" id="rc-mystate-row" hidden><label for="rc-mystate">Your state</label><select id="rc-mystate"></select></div>
       <div class="field"><label for="rc-grower">Grower's name</label><input id="rc-grower" maxlength="80" autocomplete="off" placeholder="First and last name"></div>
       <div class="field"><label for="rc-state">Grower's state</label><select id="rc-state"></select></div>
-      <div class="rc-disc" id="rc-disc" hidden><small>Say this first, before anything else:</small><b id="rc-line"></b><span class="sub">If he says no, tap "He said no" and the recording is deleted right away.</span></div>
-      <label class="rc-check"><input type="checkbox" id="rc-ok"><span>My phone is at my ear, not on speaker. This records my side only.</span></label>
+      <div class="rc-disc" id="rc-disc" hidden><small>Call him first. Nothing is recorded yet. Ask:</small><b id="rc-line"></b><span class="sub">If he says no, don't record. Just make the call.</span>
+        <label class="rc-check"><input type="checkbox" id="rc-ok"><span>I asked and he said yes.</span></label></div>
       <div class="err" id="rc-err"></div>
       <button class="btn btn-primary" id="rc-start" type="button" data-ops="Real call: Start">Start recording</button>
     </div>
@@ -1093,10 +1093,18 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <div class="rc-timer" id="rc-timer">0:00</div>
       <div class="rc-meter" aria-hidden="true"><span id="rc-level"></span></div>
       <p class="sub" id="rc-status" role="status" aria-live="polite" style="text-align:center"></p>
-      <div class="rc-disc" id="rc-disc2" hidden><small>Say this first:</small><b id="rc-line2"></b></div>
+      <div class="rc-disc" id="rc-disc2" hidden><small>Now say:</small><b id="rc-line2"></b></div>
       <button class="btn btn-primary" id="rc-stop" type="button" data-ops="Real call: Stop">Stop and grade</button>
       <button class="btn btn-ghost" id="rc-no" type="button" hidden style="margin-top:10px" data-ops="Real call: He said no">He said no: delete the recording</button>
     </div>
+    <details class="card" id="rc-guide" style="margin-top:8px"><summary style="font-weight:800;cursor:pointer">Recording consent by state</summary>
+      <p class="sub" style="margin:8px 0">Ask with: <b>&ldquo;Quick heads up, I record my calls so I&rsquo;m not scribbling notes. That alright?&rdquo;</b></p>
+      <div style="font-weight:800;margin-top:10px">Ask first (all-party consent)</div><p id="rc-g-ask" style="margin:4px 0"></p>
+      <p class="sub" id="rc-g-dis" style="margin:4px 0"></p>
+      <div style="font-weight:800;margin-top:10px">One-party consent</div><p id="rc-g-one" style="margin:4px 0"></p>
+      <p class="sub" style="margin:10px 0 0">It counts for his state and yours: if either one is &ldquo;ask first&rdquo;, or you don&rsquo;t know his state, ask.</p>
+      <p class="sub" style="margin:10px 0 0">General info, not legal advice. Last checked Nov 2026. Draft, not yet reviewed by a lawyer. Checked against the <a href="https://www.rcfp.org/reporters-recording-guide/" target="_blank" rel="noopener">RCFP Reporter&rsquo;s Recording Guide</a>. Also see the <a href="https://www.justia.com/50-state-surveys/recording-phone-calls-and-conversations/" target="_blank" rel="noopener">Justia 50-state survey</a>.</p>
+    </details>
     <h3 class="section" id="rc-list-h" style="margin-top:22px">Real calls</h3>
     <p class="sub" id="rc-list-sub">Graded real calls don't count toward points.</p>
     <div class="card" style="padding:4px 14px" id="rc-list"></div>
@@ -1278,7 +1286,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vd6e7864099"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v5c8799caa3"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2360,7 +2368,7 @@ async function probeRealCalls(){
 }
 const rcAllParty = () => (rc.cfg && rc.cfg.allParty) || [];
 function rcNeed(){ const g = $("rc-state").value, r = (rc.cfg && rc.cfg.repState) || $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
-function rcRefresh(){ const need = rcNeed(); $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
+function rcRefresh(){ const need = rcNeed(); $("rc-ok").checked = false; $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
 function openRealCalls(){
   show("s-realcall");
   const c = rc.cfg || {}, opts = (c.states || []).map((s) => `<option value="${s}">${s}</option>`).join("");
@@ -2368,6 +2376,7 @@ function openRealCalls(){
   if (c.allowed){
     $("rc-state").innerHTML = `<option value="">Not sure</option>` + opts;
     $("rc-mystate").innerHTML = `<option value="">Pick your state</option>` + opts;
+    if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
     $("rc-mystate-row").hidden = !!c.repState;
     $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
   }
@@ -2401,11 +2410,11 @@ $("rc-start").onclick = async () => {
   try {
     if (!c.repState){ if (!$("rc-mystate").value) throw new Error("Pick your own state first."); rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) }; }
     if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
-    if (!$("rc-ok").checked) throw new Error("Check the box: phone at your ear, not on speaker.");
+    if (rcNeed() && !$("rc-ok").checked) throw new Error("Ask him first. Check the box after he says yes.");
     if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
-    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value });
-    rc.id = r.id; rc.need = !!r.disclosure; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
+    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, consent: rcNeed() ? $("rc-ok").checked : undefined });
+    rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
     rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
     rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
     rc.rec.start(10000);
@@ -2419,8 +2428,8 @@ $("rc-start").onclick = async () => {
       if (s >= ((rc.cfg && rc.cfg.maxSec) || 1200)){ toast("That's the 20-minute limit, so the recording stopped."); $("rc-stop").click(); }
     }, 200);
     $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
-    $("rc-status").textContent = "Recording your side. Call him from your iPhone now.";
-    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201c" + rc.cfg.line + "\u201d" : ""; $("rc-no").hidden = !rc.need;
+    $("rc-status").textContent = "Recording both sides. Keep the phone on speaker by the laptop.";
+    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201cThanks. It\u2019s recording now.\u201d" : ""; $("rc-no").hidden = !rc.need;
   } catch (e) { rcStopMedia(); rc.rec = null; rc.id = null; $("rc-err").textContent = /denied|not allowed/i.test(e.message) ? "The coach needs your laptop's microphone. Click Allow when the browser asks." : e.message; }
 };
 const rcStopped = () => new Promise((res) => { if (!rc.rec || rc.rec.state === "inactive") return res(); rc.rec.onstop = () => res(); rc.rec.stop(); });
@@ -2432,7 +2441,7 @@ $("rc-no").onclick = async () => {
 };
 $("rc-stop").onclick = async () => {
   if (!rc.rec) return;
-  const seconds = Math.round((Date.now() - rc.t0) / 1000);
+  const seconds = rc.secs = rc.rec.state === "inactive" && rc.secs ? rc.secs : Math.round((Date.now() - rc.t0) / 1000);
   $("rc-stop").disabled = true; $("rc-status").textContent = "Finishing the upload…";
   await rcStopped(); rc.rec = null; rcStopMedia();
   rc.failed = ""; while (rc.queue.length && !rc.failed){ await rcPump(); if (rc.queue.length && !rc.failed) await new Promise((r) => setTimeout(r, 300)); }
@@ -2443,7 +2452,7 @@ $("rc-stop").onclick = async () => {
     state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
     renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript }, true);
     $("res-farmer").textContent = "Real call with " + state.farmerName; rc.id = null;
-  } catch (e) { toast(e.message); $("rc-status").textContent = e.message; }
+  } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
   finally { $("grading").hidden = true; $("rc-stop").disabled = false; }
 };
 async function loadRealCallList(){
@@ -3792,7 +3801,7 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   state.reviewing = !!review;
   $("res-farmer").textContent = ((game && game.checkpoint) || checkpoint ? "Checkpoint · " : "") + "Call with " + state.farmerName + (review && at ? " · " + when(at) : "") + (!review && state.callPlayName ? " · " + state.callPlayName : "");
   $("again-btn").hidden = !!review; $("res-done").textContent = review ? "Back" : "Done";
-  $("res-log").innerHTML = (transcript || []).map((m) => `<div class="msg ${m.role==="rep" ? "rep" : isCoach(m.text) ? "farmer coach" : "farmer"}"><span class="who">${m.role==="rep" ? "You" : isCoach(m.text) ? "Coach" : esc(state.farmerName.split(" ")[0])}</span>${esc(m.text.replace(/^Coach:\s*/i,""))}</div>`).join("");
+  $("res-log").innerHTML = (transcript || []).map((m) => `<div class="msg ${m.role==="rep" ? "rep" : isCoach(m.text) ? "farmer coach" : "farmer"}"><span class="who">${m.role==="rep" ? "You" : m.role==="unsure" ? "Not sure who" : isCoach(m.text) ? "Coach" : esc(state.farmerName.split(" ")[0])}</span>${esc(m.text.replace(/^Coach:\s*/i,""))}</div>`).join("");
   $("res-scene-card").hidden = !(review && scene && scene.name);
   if (review && scene && scene.name) $("res-scene-card").innerHTML = sceneCard(scene);
   $("res-score").textContent = overall; $("res-summary").textContent = grade.spoken_summary;
