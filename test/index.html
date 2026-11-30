@@ -65,6 +65,10 @@ svg.i{width:22px;height:22px;flex:none}
 .field input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);outline:none}
 .field input:focus{border-color:var(--blue)}
 .field select{width:100%;padding:12px 14px;border-radius:6px;border:1.5px solid #CFCAC0;background:#fff;min-height:50px;font:inherit}
+.liveband{position:sticky;top:0;z-index:8;background:#B00020;border-bottom:6px solid #000;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:14px 16px;font-size:20px;letter-spacing:.02em;text-align:center}
+.liveband.review{background:#000;border-bottom-color:#B00020} .livedot{width:14px;height:14px;border-radius:50%;background:#fff;flex:none}
+#s-realcall{background:#F6F1F1} #s-realcall #rc-rec{border:3px solid #B00020} #s-realcall .rc-timer{color:#B00020}
+.btn-live{background:#B00020;color:#fff;border-color:#B00020} .tabreal{color:#B00020!important}
 .rc-disc{border:2px solid var(--gold);background:var(--gold-50);border-radius:10px;padding:12px 14px;margin:12px 0}
 .rc-disc b{display:block;font-size:17px;margin:4px 0}
 .rc-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px} .rc-check input{width:22px;height:22px;flex:none;margin-top:2px}
@@ -878,7 +882,6 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <div id="pr-pick">
         <button class="suggest" id="pr-suggest" type="button" hidden></button>
         <button class="suggest realtile" id="pr-real" type="button" hidden><span class="sport rico" aria-hidden="true"></span><span><small>Practice a real visit</small><b>One of your own accounts</b></span><span class="go">Pick ›</span></button>
-        <button class="suggest realtile" id="pr-realcall" type="button" hidden data-ops="Practice: Record a real call"><span class="sport rico" aria-hidden="true"></span><span><small>Record a real call</small><b>Grade a real cold call</b></span><span class="go">Open ›</span></button>
         <div class="realbar" id="pr-realbar" hidden></div>
         <div class="playtiles" id="plays"></div>
       </div>
@@ -896,7 +899,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
         <div class="fcard" id="pr-farmer"></div>
         <div style="font-weight:800;margin-top:14px">How tough?</div>
         <div class="seg" id="tough" style="margin-top:8px"></div>
-        <label class="toggle" style="margin-top:12px"><span><b style="color:var(--char)">Live voice</b>: talk naturally and interrupt him, like a real call</span><input type="checkbox" id="live-pref"></label>
+        <label class="toggle" style="margin-top:12px"><span><b style="color:var(--char)">Live voice</b>: talk naturally and interrupt him</span><input type="checkbox" id="live-pref"></label>
         <div class="err" id="setup-err" style="margin-top:12px"></div>
         <button class="btn btn-primary" id="setup-btn" data-ops="Practice: Start call">Start call</button>
       </div>
@@ -957,6 +960,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <button class="tab" data-tab="board" data-ops="Tab: Leaders"><span class="tabicon"><svg class="i"><use href="#i-trophy"/></svg></span>Leaders</button>
     <button class="tab" data-tab="me" data-ops="Tab: Profile"><span class="tabicon"><svg class="i"><use href="#i-user"/></svg></span>Profile</button>
     <button class="tab" data-tab="ask" data-ops="Tab: Ask"><span class="tabicon"><svg class="i"><use href="#i-cc"/></svg></span>Ask</button>
+    <button class="tab tabreal" id="tabbtn-real" type="button" hidden data-ops="Tab: Real calls"><span class="tabicon"><svg class="i"><use href="#i-mic"/></svg></span>Real calls</button>
     <div class="sideunits" id="side-units"></div>
   </div></nav>
 </section>
@@ -1071,12 +1075,13 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="row2"><button class="btn btn-ghost" id="report-cancel" type="button">Cancel</button><button class="btn btn-primary" id="report-send" type="button">Send</button></div>
 </div></div>
 
-<div class="grading" id="grading" hidden><div id="grading-art"></div><b>Grading your call…</b><span class="sub">This takes a few seconds.</span></div>
+<div class="grading" id="grading" hidden><div id="grading-art"></div><b id="grading-msg">Grading your call…</b><span class="sub">This takes a few seconds.</span></div>
 
 <!-- RESULTS -->
 <!-- RECORD A REAL CALL (test link only, behind REAL_CALLS_ENABLED) -->
 <section class="screen" id="s-realcall" hidden>
-  <div class="wrap lessontop briefTop"><button class="linkbtn" id="rc-x" type="button">‹ Back</button><div style="font-weight:800">Record a real call</div></div>
+  <div class="liveband" id="rc-band" role="note"><span class="livedot" aria-hidden="true"></span><b>LIVE CALL: real customer</b></div>
+  <div class="wrap lessontop briefTop"><button class="linkbtn" id="rc-x" type="button">‹ Back</button><div style="font-weight:800">Real calls</div></div>
   <div class="wrap" style="flex:1;padding-bottom:60px">
     <div class="card" id="rc-setup" style="margin-top:8px">
       <p class="sub" style="margin:0 0 12px">Open this on your laptop. Put your <b>iPhone on speaker next to the laptop</b>. The laptop records <b>both sides</b>, then the coach grades your side.</p>
@@ -1086,15 +1091,15 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <div class="rc-disc" id="rc-disc" hidden><small>Call him first. Nothing is recorded yet. Ask:</small><b id="rc-line"></b><span class="sub">If he says no, don't record. Just make the call.</span>
         <label class="rc-check"><input type="checkbox" id="rc-ok"><span>I asked and he said yes.</span></label></div>
       <div class="err" id="rc-err"></div>
-      <button class="btn btn-primary" id="rc-start" type="button" data-ops="Real call: Start">Start recording</button>
+      <button class="btn btn-live" id="rc-start" type="button" data-ops="Real call: Start">Start recording this call</button>
     </div>
     <div class="card" id="rc-rec" hidden style="margin-top:8px">
       <div class="kicker" id="rc-who"></div>
       <div class="rc-timer" id="rc-timer">0:00</div>
       <div class="rc-meter" aria-hidden="true"><span id="rc-level"></span></div>
       <p class="sub" id="rc-status" role="status" aria-live="polite" style="text-align:center"></p>
-      <div class="rc-disc" id="rc-disc2" hidden><small>Now say:</small><b id="rc-line2"></b></div>
-      <button class="btn btn-primary" id="rc-stop" type="button" data-ops="Real call: Stop">Stop and grade</button>
+      <div class="rc-disc" id="rc-disc2" hidden><small>Say it again now so it&rsquo;s on the recording:</small><b id="rc-line2"></b></div>
+      <button class="btn btn-live" id="rc-stop" type="button" data-ops="Real call: Stop">Stop and grade</button>
       <button class="btn btn-ghost" id="rc-no" type="button" hidden style="margin-top:10px" data-ops="Real call: He said no">He said no: delete the recording</button>
     </div>
     <details class="card" id="rc-guide" style="margin-top:8px"><summary style="font-weight:800;cursor:pointer">Recording consent by state</summary>
@@ -1106,7 +1111,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <p class="sub" style="margin:10px 0 0">General info, not legal advice. Last checked Nov 2026. Draft, not yet reviewed by a lawyer. Checked against the <a href="https://www.rcfp.org/reporters-recording-guide/" target="_blank" rel="noopener">RCFP Reporter&rsquo;s Recording Guide</a>. Also see the <a href="https://www.justia.com/50-state-surveys/recording-phone-calls-and-conversations/" target="_blank" rel="noopener">Justia 50-state survey</a>.</p>
     </details>
     <h3 class="section" id="rc-list-h" style="margin-top:22px">Real calls</h3>
-    <p class="sub" id="rc-list-sub">Graded real calls don't count toward points.</p>
+    <p class="sub" id="rc-list-sub">Only you and the sales leaders can see these.</p>
     <div class="card" style="padding:4px 14px" id="rc-list"></div>
   </div>
 </section>
@@ -1123,19 +1128,21 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </section>
 
 <section class="screen" id="s-results" hidden>
+  <div class="liveband review" id="res-band" role="note" hidden><b>Real call review</b></div>
   <div class="wrap" style="padding:20px 16px 140px">
     <div class="card" style="text-align:center">
       <div class="kicker" id="res-farmer"></div>
-      <div class="score"><span id="res-score">0</span><small>/100</small></div>
+      <h1 id="res-title" style="margin:4px 0 8px;font-size:24px" hidden>Real call review</h1>
+      <div class="score" id="res-scorebox"><span id="res-score">0</span><small>/100</small></div>
       <p id="res-summary" style="color:var(--ink-2)"></p>
       <div class="pills" id="res-reward" style="justify-content:center"></div>
       <div class="badgegrid" id="res-badges"></div>
     </div>
     <div class="card" id="res-areas"></div>
     <div class="card">
-      <div style="font-weight:800;font-size:18px">Fix this first</div>
+      <div style="font-weight:800;font-size:18px" id="res-fix-h">Fix this first</div>
       <p id="res-fix" class="quote" style="margin-top:8px"></p>
-      <div style="font-weight:800;margin-top:14px">Try it like this</div>
+      <div style="font-weight:800;margin-top:14px" id="res-better-h">Try it like this</div>
       <p id="res-better" style="color:var(--ink-2)"></p>
       <div style="font-weight:800;margin-top:14px">What you did well</div><ul class="list" id="res-well"></ul>
       <div style="font-weight:800;margin-top:14px">What you missed</div><ul class="list" id="res-missed"></ul>
@@ -1286,7 +1293,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v09d28ca7c3"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v839adbc79b"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -1323,7 +1330,7 @@ const OPS_GROUPS = [["#ex", "Lesson: Answer or step"], ["#learn .ucard", "Learn:
   ["#plays", "Practice: Pick a play"], ["#farmers", "Practice: Pick a farmer"], ["#tough", "Practice: Pick toughness"],
   ["#lb", "Leaderboard: Tap a row"], ["#hs-plays", "Leaderboard: High scores play"], ["#me-hist", "Profile: Open a past call"], ["#me-badges", "Profile: Badge"], [".trackopt", "Learn: Pick a path"]];
 const OPS_VIEWS = { "s-signin": "Sign-in", "s-launch": "Launch", "s-guide": "Guide", "s-lesson": "Lesson", "s-done": "Lesson done", "s-review": "Review",
-  "s-brief": "Briefing", "s-call": "Call", "s-results": "Results", learn: "Learn", practice: "Practice", board: "Leaders", me: "Profile", ask: "Ask" };
+  "s-brief": "Briefing", "s-call": "Call", "s-results": "Results", "s-realcall": "Real calls", learn: "Learn", practice: "Practice", board: "Leaders", me: "Profile", ask: "Ask" };
 function opsView(name){ OPS.view = OPS_VIEWS[name] || name || ""; }
 function opsSend(route, data){
   try {
@@ -1852,11 +1859,11 @@ function setTab(tab){
   state.tab = tab;
   for (const t of ["learn","practice","board","me","ask"]) $("tab-"+t).hidden = t !== tab;
   if (tab === "ask") askOpen();
-  for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-current", b.dataset.tab===tab ? "page" : "false");
+  for (const b of document.querySelectorAll(".tab[data-tab]")) b.setAttribute("aria-current", b.dataset.tab===tab ? "page" : "false");
   try { opsView(tab); } catch {}
   toTop();
 }
-for (const b of document.querySelectorAll(".tab")) b.onclick = () => setTab(b.dataset.tab);
+for (const b of document.querySelectorAll(".tab[data-tab]")) b.onclick = () => setTab(b.dataset.tab);
 
 async function loadHome(){
   show("s-home"); setTab(state.tab);
@@ -1864,7 +1871,7 @@ async function loadHome(){
   try {
     const [me, path, opts] = await Promise.all([api("/api/me"), api("/api/path"), api("/api/start")]);
     state.me = me.stats; state.board = me.leaderboard; state.high = me.highScores || {}; state.path = path;
-    renderChips(); renderToday(); renderPath(); renderPractice(opts); renderBoard(); renderRailBoard(); renderSideUnits(); renderMe(); placeToday();
+    renderChips(); renderToday(); renderPath(); renderPractice(opts); renderBoard(); renderRailBoard(); renderSideUnits(); renderMe(); placeToday(); probeRealCalls();
     offerPendingCall();
     setTimeout(hsPrefetch, 1500);
   } catch (e) {
@@ -2176,7 +2183,7 @@ function renderPractice({ farmers, toughness, plays }){
     $("pr-suggest").innerHTML = `<span class="sport">${face(f, 44)}</span><span><small>Suggested next call</small><b>${esc(pick.p.short)} · ${esc(f.label)}</b></span><span class="go">Start ›</span>`;
     $("pr-suggest").onclick = () => { state.visit = null; state.callPlay = pick.p.id; state.farmerId = f.id; state.toughness = "typical"; state.checkpoint = false; openMatchup(); getBriefing(); };
   } else $("pr-suggest").hidden = true;
-  probeRealVisits(); probeRealCalls();
+  probeRealVisits();
   if (state.prView === "match") openMatchup(); else showPick();
   const s = state.me, pct = Math.min(1, s.weekCalls / s.weeklyGoal);
   $("goal-ring").setAttribute("stroke-dasharray", `${pct*94.2} 100`);
@@ -2357,20 +2364,19 @@ function renderMyCell(){
 }
 
 // ---------------- Record a real call (Nov 25 2026; test link only, behind REAL_CALLS_ENABLED + allowlist) ----------------
-// The laptop records the rep's own side of a real cold call (phone at the ear), uploads it in 10-second pieces as it
+// Its own nav item, kept apart from Practice (Bryant, Nov 30 2026). The laptop records both sides of a real cold call, uploads it in 10-second pieces as it
 // goes, then the server transcribes and grades it. Shown only when the server says this person may use it.
 const rc = { cfg: null, rec: null, stream: null, ctx: null, queue: [], seq: 0, uploading: false, t0: 0, timer: null, id: null, need: false, failed: "" };
 async function probeRealCalls(){
-  if (rc.cfg === null){ try { rc.cfg = await api("/api/realcall"); } catch { rc.cfg = { allowed: false }; } }
-  const show_ = !!(rc.cfg && (rc.cfg.allowed || rc.cfg.viewer));
-  $("pr-realcall").hidden = !show_;
-  if (show_) $("pr-realcall").querySelector(".rico").innerHTML = icon("mic");
+  if (rc.cfg === null){ try { rc.cfg = await api("/api/realcall"); } catch { $("tabbtn-real").hidden = true; return; } } // asked again next time
+  $("tabbtn-real").hidden = !(rc.cfg && rc.cfg.allowed);
 }
+const realCallOpen = () => !$("s-realcall").hidden || !!rc.rec || (!!state.realReview && !$("s-results").hidden);
 const rcAllParty = () => (rc.cfg && rc.cfg.allParty) || [];
 function rcNeed(){ const g = $("rc-state").value, r = (rc.cfg && rc.cfg.repState) || $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
 function rcRefresh(){ const need = rcNeed(); $("rc-ok").checked = false; $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
 function openRealCalls(){
-  show("s-realcall");
+  state.realReview = false; show("s-realcall"); $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer";
   const c = rc.cfg || {}, opts = (c.states || []).map((s) => `<option value="${s}">${s}</option>`).join("");
   $("rc-setup").hidden = !c.allowed; $("rc-rec").hidden = true; $("rc-err").textContent = "";
   if (c.allowed){
@@ -2382,9 +2388,10 @@ function openRealCalls(){
   }
   loadRealCallList();
 }
-$("pr-realcall").onclick = () => openRealCalls();
+$("tabbtn-real").onclick = () => { stopSpeaking(); openRealCalls(); };
 $("rc-x").onclick = () => { if (rc.rec) return toast("Stop the recording first."); loadHome(); };
 $("rc-state").onchange = $("rc-mystate").onchange = rcRefresh;
+$("rc-ok").onchange = () => { rc.tickAt = $("rc-ok").checked ? new Date().toISOString() : ""; };
 function rcPickMime(){ for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ""; }
 const rcB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
 // Uploads pieces one at a time, in order. A failed piece is tried 3 times; the recording keeps going meanwhile.
@@ -2414,7 +2421,7 @@ $("rc-start").onclick = async () => {
     if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
     if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
-    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, consent: rcNeed() ? $("rc-ok").checked : undefined });
+    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
     rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
     rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
     rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
@@ -2425,12 +2432,12 @@ $("rc-start").onclick = async () => {
     rc.timer = setInterval(() => {
       const s = Math.floor((Date.now() - rc.t0) / 1000); $("rc-timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
       if (rc.an){ rc.an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("rc-level").style.width = Math.min(100, m * 1.6) + "%"; }
-      if (rc.failed) $("rc-status").textContent = "Upload trouble (" + rc.failed + "). Keep talking; it will try again at the end.";
+      if (rc.failed) $("rc-status").textContent = "Upload trouble (" + rc.failed + "). It will try again when you stop.";
       if (s >= ((rc.cfg && rc.cfg.maxSec) || 1200)){ toast("That's the 20-minute limit, so the recording stopped."); $("rc-stop").click(); }
     }, 200);
-    $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
+    $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer · recording"; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
     $("rc-status").textContent = "Recording both sides. Keep the phone on speaker by the laptop.";
-    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201cThanks. It\u2019s recording now.\u201d" : ""; $("rc-no").hidden = !rc.need;
+    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201c" + rc.cfg.line + "\u201d" : ""; $("rc-no").hidden = !rc.need;
   } catch (e) { rcStopMedia(); rc.rec = null; rc.id = null; $("rc-err").textContent = /denied|not allowed/i.test(e.message) ? "The coach needs your laptop's microphone. Click Allow when the browser asks." : e.message; }
 };
 const rcStopped = () => new Promise((res) => { if (!rc.rec || rc.rec.state === "inactive") return res(); rc.rec.onstop = () => res(); rc.rec.stop(); });
@@ -2447,14 +2454,14 @@ $("rc-stop").onclick = async () => {
   await rcStopped(); rc.rec = null; rcStopMedia();
   rc.failed = ""; while (rc.queue.length && !rc.failed){ await rcPump(); if (rc.queue.length && !rc.failed) await new Promise((r) => setTimeout(r, 300)); }
   if (rc.failed){ $("rc-stop").disabled = false; $("rc-status").textContent = "Couldn't upload the recording (" + rc.failed + "). Tap Stop and grade to try again."; rc.rec = { state: "inactive" }; return; }
-  $("grading-art").innerHTML = Art.mascot("think", 110); $("grading").hidden = false;
+  $("grading-art").innerHTML = icon("mic"); $("grading-msg").textContent = "Reviewing your real call\u2026"; $("grading").hidden = false;
   try {
     const r = await api("/api/realcall-finish", { id: rc.id, seconds });
     state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
-    renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript }, true);
-    $("res-farmer").textContent = "Real call with " + state.farmerName; rc.id = null;
+    renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript, real: true }, true);
+    $("res-farmer").textContent = "Call with " + state.farmerName; rc.id = null;
   } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
-  finally { $("grading").hidden = true; $("rc-stop").disabled = false; }
+  finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("rc-stop").disabled = false; }
 };
 async function loadRealCallList(){
   const box = $("rc-list"); box.innerHTML = `<div class="empty">Loading…</div>`;
@@ -2464,10 +2471,10 @@ async function loadRealCallList(){
     box.innerHTML = r.items.length ? "" : `<div class="empty">No real calls yet.</div>`;
     for (const it of r.items){
       const row = document.createElement("div"); row.className = "rc-item";
-      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min · score ${it.overall}</span><div class="rc-audio"></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-ghost" type="button" data-act="view">Grade</button><button class="btn btn-ghost" type="button" data-act="play">Play</button></div>`;
+      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min · grade ${it.overall}${it.consent === "no" || it.consent === "unclear" ? " · <b>no consent heard</b>" : ""}</span><div class="rc-audio"></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-ghost" type="button" data-act="view">Review</button><button class="btn btn-ghost" type="button" data-act="play">Play</button></div>`;
       row.querySelector('[data-act="view"]').onclick = async () => {
-        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at }, true); $("res-farmer").textContent = "Real call with " + v.grower + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
+        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at, real: true }, true); $("res-farmer").textContent = "Call with " + v.grower + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
       };
       row.querySelector('[data-act="play"]').onclick = async (ev) => {
         const b = ev.currentTarget; b.disabled = true; b.textContent = "Loading…";
@@ -3399,6 +3406,7 @@ $("log-sheet").onclick = (e) => { if (e.target.id === "log-sheet") $("log-sheet"
 
 function tick(){ const s = Math.floor((Date.now() - state.callT0) / 1000); $("call-timer").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 async function startCall(){
+  if (realCallOpen()) return; // the AI farmer never starts from a real-call screen
   state.saveId = null; state.transcript = []; state.ended = false; state.busy = false; state.muted = false; state.typing = false; state.retry = false;
   state.startedAt = new Date().toISOString();
   $("log").innerHTML = ""; $("typerow").hidden = true; $("kb-btn").setAttribute("aria-pressed","false");
@@ -3674,6 +3682,7 @@ async function liveReconnect(why){
   if (!state.ended) liveFallback(why + "; reconnect failed: " + lastErr);
 }
 async function startLive(){
+  if (realCallOpen()) return;
   const step = (name, p) => Promise.resolve(p).catch((e) => { throw new Error(`${name}: ${(e && (e.message || e.name)) || e}`); });
   // iPhones refuse the mic while the page is in "playback" mode (set for the briefing voice), so switch first.
   stopSpeaking();
@@ -3798,16 +3807,22 @@ $("pending-grade").onclick = async () => {
 };
 $("home-retry").onclick = () => loadHome();
 
-function renderResults({ overall, grade, game, transcript, scene, at, checkpoint, points }, review){
-  state.reviewing = !!review;
+function renderResults({ overall, grade, game, transcript, scene, at, checkpoint, points, real }, review){
+  state.reviewing = !!review; state.realReview = !!real;
+  // A real call's review never looks like a practice score card (Bryant, Nov 30 2026).
+  $("res-band").hidden = $("res-title").hidden = !real; $("res-scorebox").hidden = !!real;
+  $("res-fix-h").textContent = real ? "Work on this first" : "Fix this first"; $("res-better-h").textContent = real ? "Another way to say it" : "Try it like this";
   $("res-farmer").textContent = ((game && game.checkpoint) || checkpoint ? "Checkpoint · " : "") + "Call with " + state.farmerName + (review && at ? " · " + when(at) : "") + (!review && state.callPlayName ? " · " + state.callPlayName : "");
   $("again-btn").hidden = !!review; $("res-done").textContent = review ? "Back" : "Done";
   $("res-log").innerHTML = (transcript || []).map((m) => `<div class="msg ${m.role==="rep" ? "rep" : isCoach(m.text) ? "farmer coach" : "farmer"}"><span class="who">${m.role==="rep" ? "You" : m.role==="unsure" ? "Not sure who" : isCoach(m.text) ? "Coach" : esc(state.farmerName.split(" ")[0])}</span>${esc(m.text.replace(/^Coach:\s*/i,""))}</div>`).join("");
+  // Real calls: no consent heard on the recording. Shown only here; it never changes the score.
+  if ($("res-consent")) $("res-consent").remove();
+  if (grade && grade.consent_note) $("res-summary").insertAdjacentHTML("afterend", `<div class="rc-disc" id="res-consent" role="alert"><b>${esc(grade.consent_note)}</b><span class="sub">It doesn\u2019t change the grade. The coach can miss things, so listen to it if you\u2019re not sure.</span></div>`);
   // Real calls: how sure the coach is about who said what (its own estimate).
   if (grade && typeof grade.speaker_confidence === "number" && transcript && transcript.length) $("res-log").insertAdjacentHTML("afterbegin", `<p class="sub" id="res-speakers">Who said what is the coach\u2019s best reading of the recording: ${Math.round(grade.speaker_confidence * 100)}% sure by its own estimate.${grade.speaker_note ? " " + esc(grade.speaker_note) : ""}</p>`);
   $("res-scene-card").hidden = !(review && scene && scene.name);
   if (review && scene && scene.name) $("res-scene-card").innerHTML = sceneCard(scene);
-  $("res-score").textContent = overall; $("res-summary").textContent = grade.spoken_summary;
+  $("res-score").textContent = overall; $("res-summary").textContent = (real ? `Call grade: ${overall} out of 100. ` : "") + grade.spoken_summary;
   const rw = [];
   if (game && game.counted){
     rw.push(`<span class="pill" style="border-color:var(--gold);background:var(--gold-50);color:var(--gold-ink)">⚡ +${game.points} points</span>`);
@@ -3835,8 +3850,8 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   if (game && (game.unitComplete || overall >= 80)) confetti();
   say(`You scored ${overall}.${game && game.counted && game.points ? ` Plus ${game.points} points.` : ""} ${grade.spoken_summary}`, "coach");
 }
-$("again-btn").onclick = () => { stopSpeaking(); startCall(); };
-$("res-done").onclick = () => { if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
+$("again-btn").onclick = () => { if (state.realReview) return; stopSpeaking(); startCall(); };
+$("res-done").onclick = () => { if (state.realReview){ stopSpeaking(); return openRealCalls(); } if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
 
 // ---------------- Sign in ----------------
 $("signin-btn").onclick = async () => {
