@@ -1075,7 +1075,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="row2"><button class="btn btn-ghost" id="report-cancel" type="button">Cancel</button><button class="btn btn-primary" id="report-send" type="button">Send</button></div>
 </div></div>
 
-<div class="grading" id="grading" hidden><div id="grading-art"></div><b id="grading-msg">Grading your call…</b><span class="sub">This takes a few seconds.</span></div>
+<div class="grading" id="grading" hidden><div id="grading-art"></div><b id="grading-msg">Grading your call…</b><span class="sub" id="grading-sub">This takes a few seconds.</span></div>
 
 <!-- RESULTS -->
 <!-- RECORD A REAL CALL (test link only, behind REAL_CALLS_ENABLED) -->
@@ -1293,7 +1293,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vb716396747"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v5dbeae6a93"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2459,14 +2459,14 @@ $("rc-stop").onclick = async () => {
   await rcStopped(); rc.rec = null; rcStopMedia();
   rc.failed = ""; while (rc.queue.length && !rc.failed){ await rcPump(); if (rc.queue.length && !rc.failed) await new Promise((r) => setTimeout(r, 300)); }
   if (rc.failed){ $("rc-stop").disabled = false; $("rc-status").textContent = "Couldn't upload the recording (" + rc.failed + "). Tap Stop and grade to try again."; rc.rec = { state: "inactive" }; return; }
-  $("grading-art").innerHTML = icon("mic"); $("grading-msg").textContent = "Reviewing your real call\u2026"; $("grading").hidden = false;
+  $("grading-art").innerHTML = icon("mic"); $("grading-msg").textContent = "Reviewing your real call\u2026"; $("grading-sub").textContent = "This takes about 2 minutes, longer for a long call. The recording is saved. Keep both tabs open."; $("grading").hidden = false;
   try {
     const r = await api("/api/realcall-finish", { id: rc.id, seconds });
     state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
     renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript, real: true }, true);
     $("res-farmer").textContent = "Call with " + state.farmerName; rc.id = null;
   } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
-  finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("rc-stop").disabled = false; }
+  finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("grading-sub").textContent = "This takes a few seconds."; $("rc-stop").disabled = false; }
 };
 async function loadRealCallList(){
   const box = $("rc-list"); box.innerHTML = `<div class="empty">Loading…</div>`;
