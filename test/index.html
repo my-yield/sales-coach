@@ -1293,7 +1293,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v839adbc79b"; // stamped by appsscript/build.mjs
+const APP_VERSION = "vb716396747"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2373,7 +2373,7 @@ async function probeRealCalls(){
 }
 const realCallOpen = () => !$("s-realcall").hidden || !!rc.rec || (!!state.realReview && !$("s-results").hidden);
 const rcAllParty = () => (rc.cfg && rc.cfg.allParty) || [];
-function rcNeed(){ const g = $("rc-state").value, r = (rc.cfg && rc.cfg.repState) || $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
+function rcNeed(){ const g = $("rc-state").value, r = $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
 function rcRefresh(){ const need = rcNeed(); $("rc-ok").checked = false; $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
 function openRealCalls(){
   state.realReview = false; show("s-realcall"); $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer";
@@ -2383,7 +2383,7 @@ function openRealCalls(){
     $("rc-state").innerHTML = `<option value="">Not sure</option>` + opts;
     $("rc-mystate").innerHTML = `<option value="">Pick your state</option>` + opts;
     if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
-    $("rc-mystate-row").hidden = !!c.repState;
+    $("rc-mystate-row").hidden = false; $("rc-mystate").value = c.repState || ""; // always shown: it decides the consent rule, so it must be easy to correct
     $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
   }
   loadRealCallList();
@@ -2413,9 +2413,14 @@ function rcStopMedia(){
   rc.stream = rc.ctx = null;
 }
 $("rc-start").onclick = async () => {
+  if (rc.starting) return; rc.starting = true; $("rc-start").disabled = true; $("rc-start").textContent = "Getting ready\u2026 not recording yet";
+  try { await rcBegin(); } finally { rc.starting = false; $("rc-start").disabled = false; $("rc-start").textContent = "Start recording this call"; }
+};
+async function rcBegin(){
   const c = rc.cfg; $("rc-err").textContent = "";
   try {
-    if (!c.repState){ if (!$("rc-mystate").value) throw new Error("Pick your own state first."); rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) }; }
+    if (!$("rc-mystate").value) throw new Error("Pick your own state first.");
+    if ($("rc-mystate").value !== c.repState) rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) };
     if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
     if (rcNeed() && !$("rc-ok").checked) throw new Error("Ask him first. Check the box after he says yes.");
     if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
@@ -2439,7 +2444,7 @@ $("rc-start").onclick = async () => {
     $("rc-status").textContent = "Recording both sides. Keep the phone on speaker by the laptop.";
     $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201c" + rc.cfg.line + "\u201d" : ""; $("rc-no").hidden = !rc.need;
   } catch (e) { rcStopMedia(); rc.rec = null; rc.id = null; $("rc-err").textContent = /denied|not allowed/i.test(e.message) ? "The coach needs your laptop's microphone. Click Allow when the browser asks." : e.message; }
-};
+}
 const rcStopped = () => new Promise((res) => { if (!rc.rec || rc.rec.state === "inactive") return res(); rc.rec.onstop = () => res(); rc.rec.stop(); });
 $("rc-no").onclick = async () => {
   const id = rc.id; rc.id = null; rc.queue = [];
