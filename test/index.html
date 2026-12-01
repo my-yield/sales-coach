@@ -72,6 +72,7 @@ svg.i{width:22px;height:22px;flex:none}
 .rc-disc{border:2px solid var(--gold);background:var(--gold-50);border-radius:10px;padding:12px 14px;margin:12px 0}
 .rc-disc b{display:block;font-size:17px;margin:4px 0}
 .rc-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px} .rc-check input{width:22px;height:22px;flex:none;margin-top:2px}
+.rc-kind{border:0;padding:0;margin:0 0 14px} .rc-kind legend{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--ink-2);padding:0} .rc-kind label{display:flex;gap:10px;align-items:center;border:1.5px solid #CFCAC0;border-radius:6px;padding:10px 14px;background:#fff;margin-bottom:8px;cursor:pointer} .rc-kind input{width:22px;height:22px;flex:none;margin:0} .rc-kind small{display:block;color:var(--ink-2)} .rc-kind label:has(input:checked){border-color:#B00020;box-shadow:0 0 0 1px #B00020}
 .rc-timer{font-size:48px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 .rc-meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0} .rc-meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .1s}
 .rc-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)} .rc-item:first-child{border-top:0}
@@ -1086,6 +1087,9 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <div class="card" id="rc-setup" style="margin-top:8px">
       <p class="sub" style="margin:0 0 12px">Open this on your laptop. Put your <b>iPhone on speaker next to the laptop</b>. The laptop records <b>both sides</b>, then the coach grades your side.</p>
       <div class="field" id="rc-mystate-row" hidden><label for="rc-mystate">Your state</label><select id="rc-mystate"></select></div>
+      <fieldset class="rc-kind" id="rc-kind"><legend>Who are you calling?</legend>
+        <label><input type="radio" name="rc-kind" value="new"><span><b>New prospect</b><small>Graded as a cold call</small></span></label>
+        <label><input type="radio" name="rc-kind" value="customer"><span><b>Existing customer</b><small>Graded as an upgrade or renew call</small></span></label></fieldset>
       <div class="field"><label for="rc-grower">Grower's name</label><input id="rc-grower" maxlength="80" autocomplete="off" placeholder="First and last name"></div>
       <div class="field"><label for="rc-state">Grower's state</label><select id="rc-state"></select></div>
       <div class="rc-disc" id="rc-disc" hidden><small>Call him first. Nothing is recorded yet. Ask:</small><b id="rc-line"></b><span class="sub">If he says no, don't record. Just make the call.</span>
@@ -1293,7 +1297,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v5dbeae6a93"; // stamped by appsscript/build.mjs
+const APP_VERSION = "vc230c534c5"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2384,6 +2388,7 @@ function openRealCalls(){
     $("rc-mystate").innerHTML = `<option value="">Pick your state</option>` + opts;
     if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
     $("rc-mystate-row").hidden = false; $("rc-mystate").value = c.repState || ""; // always shown: it decides the consent rule, so it must be easy to correct
+    for (const x of document.querySelectorAll("input[name=rc-kind]")) x.checked = false;
     $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
   }
   loadRealCallList();
@@ -2419,6 +2424,8 @@ $("rc-start").onclick = async () => {
 async function rcBegin(){
   const c = rc.cfg; $("rc-err").textContent = "";
   try {
+    const kind = (document.querySelector("input[name=rc-kind]:checked") || {}).value || "";
+    if (!kind) throw new Error("Pick who you\u2019re calling: a new prospect or an existing customer.");
     if (!$("rc-mystate").value) throw new Error("Pick your own state first.");
     if ($("rc-mystate").value !== c.repState) rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) };
     if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
@@ -2426,7 +2433,7 @@ async function rcBegin(){
     if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
     if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
-    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
+    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, kind, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
     rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
     rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
     rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
@@ -2464,7 +2471,7 @@ $("rc-stop").onclick = async () => {
     const r = await api("/api/realcall-finish", { id: rc.id, seconds });
     state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
     renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript, real: true }, true);
-    $("res-farmer").textContent = "Call with " + state.farmerName; rc.id = null;
+    $("res-farmer").textContent = "Call with " + state.farmerName + (r.kind ? " · " + r.kind : ""); rc.id = null;
   } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
   finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("grading-sub").textContent = "This takes a few seconds."; $("rc-stop").disabled = false; }
 };
@@ -2476,10 +2483,10 @@ async function loadRealCallList(){
     box.innerHTML = r.items.length ? "" : `<div class="empty">No real calls yet.</div>`;
     for (const it of r.items){
       const row = document.createElement("div"); row.className = "rc-item";
-      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min · grade ${it.overall}${it.consent === "no" || it.consent === "unclear" ? " · <b>no consent heard</b>" : ""}</span><div class="rc-audio"></div></div>
+      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min${it.kind ? " · " + esc(it.kind) : ""} · grade ${it.overall}${it.consent === "no" || it.consent === "unclear" ? " · <b>no consent heard</b>" : ""}</span><div class="rc-audio"></div></div>
         <div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-ghost" type="button" data-act="view">Review</button><button class="btn btn-ghost" type="button" data-act="play">Play</button></div>`;
       row.querySelector('[data-act="view"]').onclick = async () => {
-        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at, real: true }, true); $("res-farmer").textContent = "Call with " + v.grower + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
+        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at, real: true }, true); $("res-farmer").textContent = "Call with " + v.grower + (v.kind ? " · " + v.kind : "") + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
       };
       row.querySelector('[data-act="play"]').onclick = async (ev) => {
         const b = ev.currentTarget; b.disabled = true; b.textContent = "Loading…";
