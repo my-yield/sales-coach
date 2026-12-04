@@ -77,13 +77,6 @@ svg.i{width:22px;height:22px;flex:none}
 .rc-meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0} .rc-meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .1s}
 .rc-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)} .rc-item:first-child{border-top:0}
 .rc-item b{display:block} .rc-item audio{width:100%;margin-top:8px}
-.mc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
-.mc-tile{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px} .mc-tile b{display:block;font-size:22px} .mc-tile small{color:var(--ink-2)}
-.mc-call{padding:12px 0;border-top:1px solid var(--line)} .mc-call:first-child{border-top:0} .mc-call .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
-.mc-call p{margin:4px 0;color:var(--ink-2)} .mc-tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--blue-50);color:var(--blue)}
-.mc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:640px){.mc-two{grid-template-columns:1fr}}
-.mc-table{width:100%;border-collapse:collapse;font-size:14px} .mc-table th,.mc-table td{text-align:left;padding:8px;border-top:1px solid var(--line);vertical-align:top}
-.mc-seg{display:flex;gap:8px;margin:10px 0} .mc-seg button{flex:1}
 .err{color:var(--err);font-weight:600;font-size:14px;min-height:20px;margin:4px 0 10px}
 
 /* Top bar */
@@ -262,11 +255,6 @@ textarea.said:focus{border-color:var(--blue)}
 .mock .mk-page{text-align:center;padding:4px 10px}.mock .mk-page p{margin:4px 0;color:var(--ink-2)}
 .mock .mk-field{border:1px solid var(--line);border-radius:6px;padding:8px;margin:8px 0;text-align:left;color:var(--faint)}
 .mock .mk-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:7px 18px;margin-top:6px;font-weight:700}
-.mock .mk-call{text-align:center;padding:2px 6px}.mock .mk-call small{display:block;color:var(--ink-2);font-size:12.5px}.mock .mk-call b{display:block;font-size:19px;margin:6px 0 2px;overflow-wrap:anywhere}.mock .mk-call div{color:var(--ink-2)}
-.mock .mk-callav{width:52px;height:52px;border-radius:50%;background:var(--stone);color:var(--ink)!important;font-weight:800;font-size:22px;line-height:52px;margin:8px auto 0}
-.mock .mk-callbtns{display:flex;justify-content:center;gap:28px;margin-top:12px}.mock .mk-callbtns span{border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;color:#fff}.mock .mk-dec{background:#B42318}.mock .mk-acc{background:#067647}
-.mock .mk-prompt{text-align:center;padding:2px 6px}.mock .mk-prompt small{display:block;color:var(--ink-2);font-size:12.5px}.mock .mk-prompt b{display:block;font-size:17px;margin:4px 0 6px}.mock .mk-prompt p{margin:2px 0;color:var(--ink-2)}
-.mock .mk-pbtns{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}.mock .mk-pbtns span{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:700;font-size:13px}
 .scene .cardnote{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-2)}
 .facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
 .facts li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2);font-weight:500}
@@ -759,20 +747,6 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .hs-device button{border:0;border-radius:99px;min-height:40px;padding:6px 14px;background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .hs-device button[aria-pressed="true"]{background:var(--brand,#2b3a8c);color:#fff}
 .hs-missing{display:inline-block;text-align:left;margin:8px 0 0;padding-left:20px}
-/* Ask the coach (Nov 23 2026) */
-.askchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-.askchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:600;font-size:14px;line-height:1.3;color:var(--ink);text-align:left}
-.asklog{display:flex;flex-direction:column;gap:10px;padding-bottom:150px}
-.askq{align-self:flex-end;max-width:85%;background:var(--char);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:15px;overflow-wrap:anywhere}
-.aska{align-self:flex-start;max-width:92%;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:12px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.aska p{margin:0 0 8px}.aska p:last-child{margin:0}
-.aska .src{margin-top:10px;padding-top:8px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2)}
-.aska .src button{display:block;margin-top:6px;font-weight:700;font-size:13px;line-height:1.3;color:var(--blue);background:none;border:0;padding:0;text-align:left}
-.aska.miss{background:var(--gold-50);border-color:var(--gold)}
-.askrow{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--bg,#F4F2ED);border-top:1px solid var(--line)}
-.askrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.askrow .btn{width:auto;padding:11px 16px}
-@media (min-width:900px){.askrow{position:sticky;bottom:12px;left:auto;right:auto;border:1px solid var(--line);border-radius:12px;padding:10px}.asklog{padding-bottom:20px}}
 </style>
 </head>
 <body>
@@ -937,21 +911,12 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <p class="sub" style="font-size:12px;margin-top:-2px" id="app-version"></p>
       <div class="statgrid" id="me-stats"></div>
       <div id="me-track" style="margin-top:16px"></div>
-      <div id="me-cell" hidden style="margin-top:16px"></div>
-      <div id="me-mycalls" hidden style="margin-top:16px"><button class="suggest realtile" id="mc-open" type="button" data-ops="Profile: My calls"><span class="sport rico" aria-hidden="true"></span><span><small>Pilot</small><b>My calls: daily feedback</b></span><span class="go">Open ›</span></button></div>
       <h3 class="section">History</h3>
       <p class="sub" style="margin-top:-4px">Tap any lesson or call to see how it was graded.</p>
       <div class="card" style="padding:4px 14px" id="me-hist"></div>
       <h3 class="section">Badges</h3>
       <div class="badgegrid" id="me-badges"></div>
       <div style="margin:28px 0;display:flex;flex-direction:column;gap:10px"><button class="btn btn-ghost" id="me-report" type="button">Report a problem or idea</button><button class="btn btn-ghost" id="signout">Sign out</button></div>
-    </div>
-    <div class="wrap" id="tab-ask" hidden>
-      <h3 class="section">Ask the coach</h3>
-      <p class="sub" style="margin-top:-4px">Answers come only from the coach's lessons and playbooks, with where to read more.</p>
-      <div class="askchips" id="ask-chips"></div>
-      <div id="ask-log" class="asklog" aria-live="polite"></div>
-      <div class="askrow"><button class="round" id="ask-mic" type="button" aria-label="Talk" data-ops="Ask: Mic" hidden><svg class="i"><use href="#i-mic"/></svg></button><input id="ask-q" type="text" maxlength="500" placeholder="Ask about a product, a play or a word" enterkeyhint="send" autocomplete="off"><button class="btn btn-primary" id="ask-send" type="button" data-ops="Ask: Send">Ask</button></div>
     </div>
   </main>
 
@@ -960,7 +925,6 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <button class="tab" data-tab="practice" data-ops="Tab: Practice"><span class="tabicon"><svg class="i"><use href="#i-phone"/></svg></span>Practice</button>
     <button class="tab" data-tab="board" data-ops="Tab: Leaders"><span class="tabicon"><svg class="i"><use href="#i-trophy"/></svg></span>Leaders</button>
     <button class="tab" data-tab="me" data-ops="Tab: Profile"><span class="tabicon"><svg class="i"><use href="#i-user"/></svg></span>Profile</button>
-    <button class="tab" data-tab="ask" data-ops="Tab: Ask"><span class="tabicon"><svg class="i"><use href="#i-cc"/></svg></span>Ask</button>
     <button class="tab tabreal" id="tabbtn-real" type="button" hidden data-ops="Tab: Real calls"><span class="tabicon"><svg class="i"><use href="#i-mic"/></svg></span>Real calls</button>
     <div class="sideunits" id="side-units"></div>
   </div></nav>
@@ -1013,7 +977,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <p class="sub" style="margin-top:10px" id="brief-tough"></p>
     </div>
   </div>
-  <div class="dock"><div class="wrap"><p class="sub" id="phone-msg" role="status" aria-live="polite" hidden style="margin:0 0 10px"></p><button class="btn btn-primary" id="call-btn" data-ops="Practice: Start call (briefing)">Start the call</button><button class="btn btn-ghost" id="phone-btn" type="button" hidden data-ops="Practice: Call my phone (briefing)" style="margin-top:10px">Call my phone</button><button class="btn btn-ghost" id="brief-cancel" type="button" style="margin-top:10px">Not now</button></div></div>
+  <div class="dock"><div class="wrap"><button class="btn btn-primary" id="call-btn" data-ops="Practice: Start call (briefing)">Start the call</button><button class="btn btn-ghost" id="brief-cancel" type="button" style="margin-top:10px">Not now</button></div></div>
 </section>
 
 <!-- CALL -->
@@ -1079,7 +1043,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="grading" id="grading" hidden><div id="grading-art"></div><b id="grading-msg">Grading your call…</b><span class="sub" id="grading-sub">This takes a few seconds.</span></div>
 
 <!-- RESULTS -->
-<!-- RECORD A REAL CALL (test link only, behind REAL_CALLS_ENABLED) -->
+<!-- RECORD A REAL CALL -->
 <section class="screen" id="s-realcall" hidden>
   <div class="liveband" id="rc-band" role="note"><span class="livedot" aria-hidden="true"></span><b>LIVE CALL: real customer</b></div>
   <div class="wrap lessontop briefTop"><button class="linkbtn" id="rc-x" type="button">‹ Back</button><div style="font-weight:800">Real calls</div></div>
@@ -1117,17 +1081,6 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <h3 class="section" id="rc-list-h" style="margin-top:22px">Real calls</h3>
     <p class="sub" id="rc-list-sub">Only you and the sales leaders can see these.</p>
     <div class="card" style="padding:4px 14px" id="rc-list"></div>
-  </div>
-</section>
-
-<!-- MY CALLS: dealer call review pilot (test link only, behind DAVID_CALLS_ENABLED) -->
-<section class="screen" id="s-mycalls" hidden>
-  <div class="wrap lessontop briefTop"><button class="linkbtn" id="mc-x" type="button">‹ Back</button><div style="font-weight:800">My calls</div></div>
-  <div class="wrap" style="flex:1;padding-bottom:60px">
-    <div class="field" id="mc-as-row" hidden><label for="mc-as">View as</label><select id="mc-as"></select></div>
-    <div class="mc-seg"><button class="btn btn-primary" id="mc-day-btn" type="button">Day</button><button class="btn btn-ghost" id="mc-week-btn" type="button">Week</button></div>
-    <div class="field"><label for="mc-date" id="mc-date-l">Day</label><input id="mc-date" type="date"></div>
-    <div id="mc-body"><div class="empty">Loading…</div></div>
   </div>
 </section>
 
@@ -1280,7 +1233,7 @@ const state = { token: store.get("sc_token"), name: store.get("sc_name"), farmer
   me:null, board:null, boardTab:"week", boardKind:"points", high:{}, hsPlay:null, hsTough:null, path:null, tab:"learn" };
 
 function show(id){
-  for (const s of ["s-signin","s-launch","s-guide","s-home","s-lesson","s-done","s-review","s-brief","s-call","s-results","s-realcall","s-mycalls"]) $(s).hidden = s !== id;
+  for (const s of ["s-signin","s-launch","s-guide","s-home","s-lesson","s-done","s-review","s-brief","s-call","s-results","s-realcall"]) $(s).hidden = s !== id;
   document.documentElement.classList.toggle("incall", id === "s-call");
   try { opsView(id === "s-home" ? state.tab || "learn" : id); if (id === "s-home") opsVisit(); } catch {}
   toTop();
@@ -1297,7 +1250,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vc230c534c5"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v6cdd259eff"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -1334,7 +1287,7 @@ const OPS_GROUPS = [["#ex", "Lesson: Answer or step"], ["#learn .ucard", "Learn:
   ["#plays", "Practice: Pick a play"], ["#farmers", "Practice: Pick a farmer"], ["#tough", "Practice: Pick toughness"],
   ["#lb", "Leaderboard: Tap a row"], ["#hs-plays", "Leaderboard: High scores play"], ["#me-hist", "Profile: Open a past call"], ["#me-badges", "Profile: Badge"], [".trackopt", "Learn: Pick a path"]];
 const OPS_VIEWS = { "s-signin": "Sign-in", "s-launch": "Launch", "s-guide": "Guide", "s-lesson": "Lesson", "s-done": "Lesson done", "s-review": "Review",
-  "s-brief": "Briefing", "s-call": "Call", "s-results": "Results", "s-realcall": "Real calls", learn: "Learn", practice: "Practice", board: "Leaders", me: "Profile", ask: "Ask" };
+  "s-brief": "Briefing", "s-call": "Call", "s-results": "Results", "s-realcall": "Real calls", learn: "Learn", practice: "Practice", board: "Leaders", me: "Profile" };
 function opsView(name){ OPS.view = OPS_VIEWS[name] || name || ""; }
 function opsSend(route, data){
   try {
@@ -1822,47 +1775,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 // ---------------- Home ----------------
-// ---- Ask the coach (Bryant, Nov 23 2026) ----
-// A rep asks in their own words; the answer comes only from the coach's content, with links to the lesson it came from.
-const ASK_STARTERS = ["How do I explain MYPAS?", "What’s the difference between FX4I and DRYVE X?", "How do I handle ‘my dealer already treats my seed’?", "What does PSHS mean?"];
-let askBusy = false, askReady = false, askTurns = []; // the last two question/answer pairs, for follow-ups
-// The question box sits right on top of the bottom tab bar, whatever its height on this phone.
-function askPlaceRow(){ try { const t = document.querySelector(".tabs"), r = document.querySelector(".askrow"); if (t && r && innerWidth < 900) r.style.bottom = Math.round(t.getBoundingClientRect().height) + "px"; else if (r) r.style.bottom = ""; } catch {} }
-function askOpen(){
-  askPlaceRow();
-  if (askReady) return; askReady = true;
-  addEventListener("resize", askPlaceRow);
-  $("ask-chips").innerHTML = ASK_STARTERS.map((q, k) => `<button type="button" data-k="${k}" data-ops="Ask: Starter question">${esc(q)}</button>`).join("");
-  for (const b of $("ask-chips").querySelectorAll("button")) b.onclick = () => askSend(ASK_STARTERS[+b.dataset.k]);
-  $("ask-send").onclick = () => askSend($("ask-q").value);
-  $("ask-q").onkeydown = (e) => { if (e.key === "Enter") askSend($("ask-q").value); };
-  if (Recog) { $("ask-mic").hidden = false; $("ask-mic").onclick = () => {
-    if (listening) { stopListening(true); return; }
-    const ok = startListening($("ask-mic"), (t) => { if (t) { $("ask-q").value = t; askSend(t); } }, (t) => { if (t) $("ask-q").value = t; }, 1500, false);
-    if (!ok) $("ask-q").focus(); }; }
-}
-function askBubble(cls, html){ const d = document.createElement("div"); d.className = cls; d.innerHTML = html; $("ask-log").appendChild(d); d.scrollIntoView({ block: "end", behavior: "smooth" }); return d; }
-// Plain text in, simple paragraphs and bullet lines out (no HTML from the model).
-const askFormat = (t) => String(t || "").split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")}</p>`).join("");
-async function askSend(q){
-  q = String(q || "").trim(); if (!q || askBusy) return;
-  askBusy = true; $("ask-send").disabled = true; $("ask-q").value = "";
-  askBubble("askq", esc(q));
-  const wait = askBubble("aska", "<p>Looking in the coach…</p>");
-  try {
-    const r = await api("/api/ask", { q, history: askTurns.slice(-2) });
-    askTurns.push({ q, a: String(r.answer || "").slice(0, 600) }); askTurns = askTurns.slice(-2);
-    wait.className = "aska" + (r.found ? "" : " miss");
-    const src = (r.sources || []).length ? `<div class="src">From: ${r.sources.map((s, k) => `${esc(s.label)}${s.lessonId ? ` <button type="button" data-k="${k}" data-ops="Ask: Open lesson">Open lesson ›</button>` : ""}`).join("<br>")}</div>` : "";
-    wait.innerHTML = askFormat(r.answer) + src;
-    for (const b of wait.querySelectorAll(".src button")) b.onclick = async () => { const s = r.sources[+b.dataset.k]; try { await openLesson(s.lessonId); } catch (e) { toast("Finish the lessons before that one first, then open it from Learn."); } };
-  } catch (e) { wait.className = "aska miss"; wait.innerHTML = `<p>${esc(e.message)}</p>`; }
-  finally { askBusy = false; $("ask-send").disabled = false; }
-}
 function setTab(tab){
   state.tab = tab;
-  for (const t of ["learn","practice","board","me","ask"]) $("tab-"+t).hidden = t !== tab;
-  if (tab === "ask") askOpen();
+  for (const t of ["learn","practice","board","me"]) $("tab-"+t).hidden = t !== tab;
   for (const b of document.querySelectorAll(".tab[data-tab]")) b.setAttribute("aria-current", b.dataset.tab===tab ? "page" : "false");
   try { opsView(tab); } catch {}
   toTop();
@@ -2143,7 +2058,7 @@ function pills(el, options, key){
 const SURPRISE = { id:"surprise", label:"Surprise me", short:"Surprise", emoji:"🎲", quote:"One of the five, picked at random, like a real day of calls." };
 // A persona's face: the drawn farmer portrait with his icon as a badge (Surprise keeps the dice).
 const face = (o, size) => Art.hasPersona(o.id) ? `${Art.persona(o.id, size)}<span class="pbadge" aria-hidden="true">${esc(o.emoji || "")}</span>` : esc(o.emoji || "");
-const PLAY_ICON = { play1:"tractor", play2:"steps", play3:"grid", play4:"bolt", play6:"target", play7:"sprout", play8:"mega", roi:"sprout", foundation:"steps", coldcall:"phone" };
+const PLAY_ICON = { play1:"tractor", play2:"steps", play3:"grid", play4:"bolt", play6:"target", play7:"sprout", play8:"mega", roi:"sprout", foundation:"steps" };
 const playIcon = (id) => ((state.path && state.path.units || []).find((u) => u.id === id) || {}).icon || PLAY_ICON[id] || "phone";
 const firstWord = (l) => String(l || "").split(" ").pop(); // "Controlling Carl" -> "Carl"
 // The rep's best graded score on a play (any farmer, any toughness), from the high-score boards.
@@ -2289,292 +2204,7 @@ function renderMe(){
   if (tb && state.path){ const t = state.path.track;
     tb.innerHTML = trackPicker(t ? `Your path: ${trackName(t)}${state.path.trackSource === "roster" ? " (from the team roster)" : ""}` : "Pick your path", true);
     wireTrackPicker(tb); }
-  renderMyCell(); loadPhone(); probeMyCalls();
   loadHistory();
-}
-
-// ---------------- Call my phone (Nov 24 2026; test link only, behind PHONE_CALLS_ENABLED + PHONE_ALLOWLIST) ----------------
-// The farmer rings the rep's own saved cell. The server decides who may use it and which number it dials; the page
-// only ever asks for "my call". Nothing shows unless the server says this rep is allowed.
-state.phone = null; state.phoneCall = null;
-function loadPhone(){ if (state.phone){ refreshPhoneBtn(); renderMyCell(); return Promise.resolve(); } return api("/api/phone").then((r) => { state.phone = r; refreshPhoneBtn(); renderMyCell(); }).catch(() => {}); }
-function phoneMsg(t){ const m = $("phone-msg"); m.hidden = !t; m.textContent = t || ""; }
-function refreshPhoneBtn(){
-  const b = $("phone-btn"), p = state.phone;
-  b.hidden = !(p && p.allowed && p.cell);
-  if (!state.phoneCall){ b.textContent = "Call my phone"; delete b.dataset.confirm; }
-}
-function endPhoneUi(){
-  const pc = state.phoneCall; if (pc && pc.timer) clearTimeout(pc.timer);
-  state.phoneCall = null; $("call-btn").hidden = false; phoneMsg(""); refreshPhoneBtn();
-}
-$("phone-btn").onclick = async () => {
-  const b = $("phone-btn");
-  if (state.phoneCall) return hangPhone(false);
-  // Confirm step: the first tap shows the number, the second places the call.
-  if (!b.dataset.confirm){ b.dataset.confirm = "1"; b.textContent = `Tap again to call ${state.phone.cell}`; setTimeout(() => { if (!state.phoneCall) refreshPhoneBtn(); }, 8000); return; }
-  stopSpeaking(); b.disabled = true;
-  try {
-    const r = await api("/api/phone-start", { rollToken: state.rollToken });
-    state.phoneCall = { sid: r.sid, rollToken: state.rollToken, saveId: newId(), t0: Date.now() };
-    $("call-btn").hidden = true; b.textContent = "Hang up";
-    phoneMsg(`Calling ${r.calling}. Answer it and talk to ${state.farmerName}. When you hang up, your call gets graded here.`);
-    state.phoneCall.timer = setTimeout(pollPhone, 3000);
-  } catch (e) { toast(e.message); refreshPhoneBtn(); }
-  finally { b.disabled = false; }
-};
-async function pollPhone(){
-  const pc = state.phoneCall; if (!pc) return;
-  let r; try { r = await api("/api/phone-status", { sid: pc.sid }); } catch (e) { r = { status: "unknown" }; }
-  if (state.phoneCall !== pc) return;
-  if (r.status === "live") phoneMsg(`On the phone with ${state.farmerName}. Hang up when you're done; your call gets graded here.`);
-  if (r.status === "missed"){ endPhoneUi(); return toast(`The call didn't connect (${r.reason || "no answer"}).`); }
-  if (r.status === "done"){ endPhoneUi(); return r.lines ? gradePhone(pc) : toast("The call ended before anyone talked."); }
-  if (Date.now() - pc.t0 > 20 * 60e3){ endPhoneUi(); return toast("Lost track of the phone call. Check History in a few minutes."); }
-  pc.timer = setTimeout(pollPhone, 3000);
-}
-async function hangPhone(leaving){
-  const pc = state.phoneCall; if (!pc) return;
-  try { await api("/api/phone-cancel", { sid: pc.sid }); } catch (e) {}
-  if (leaving) endPhoneUi(); // leaving the briefing: hang up, nothing to grade
-}
-async function gradePhone(pc){
-  $("grading-art").innerHTML = Art.mascot("think", 110); $("grading").hidden = false; state.saveId = pc.saveId;
-  const job = { rollToken: pc.rollToken, transcript: [], phoneSession: pc.sid, checkpoint: state.checkpoint, saveId: pc.saveId,
-    farmerName: state.farmerName, callPlayName: state.callPlayName, voice: "phone", at: Date.now() };
-  store.set("sc_pending_call", JSON.stringify(job));
-  try { const r = await api("/api/grade", gradeBody(job)); store.del("sc_pending_call"); show("s-results"); renderResults(r); }
-  catch (e) { toast(e.message); }
-  finally { $("grading").hidden = true; }
-}
-function renderMyCell(){
-  const box = $("me-cell"), p = state.phone; if (!box) return;
-  box.hidden = !(p && p.allowed); if (box.hidden){ box.innerHTML = ""; return; }
-  box.innerHTML = `<div class="card"><div style="font-weight:800">My cell</div>
-    <p class="sub" style="margin:4px 0 10px">${p.cell ? `Practice calls can ring ${esc(p.cell)}. Only you can start one, from the Pre-call briefing.` : "Add your cell to take practice calls on your phone. Only you can start one, from the Pre-call briefing."}</p>
-    <div id="cell-form"${p.cell ? " hidden" : ""}>
-      <div class="field"><label for="cell-1">Your cell</label><input id="cell-1" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="515 555 0123"></div>
-      <div class="field"><label for="cell-2">Type it again</label><input id="cell-2" type="tel" inputmode="tel" autocomplete="off"></div>
-      <button class="btn btn-primary" id="cell-save" type="button" data-ops="Profile: Save my cell">Save my cell</button></div>
-    ${p.cell ? `<div style="display:flex;gap:10px"><button class="btn btn-ghost" id="cell-change" type="button">Change</button><button class="btn btn-ghost" id="cell-remove" type="button">Remove</button></div>` : ""}
-    <div class="err" id="cell-err"></div></div>`;
-  const save = async (cell, confirm) => {
-    try { state.phone = await api("/api/phone", { cell, confirm }); renderMyCell(); refreshPhoneBtn(); if (cell) toast("Saved your cell."); }
-    catch (e) { $("cell-err").textContent = e.message; }
-  };
-  if ($("cell-save")) $("cell-save").onclick = () => save($("cell-1").value, $("cell-2").value);
-  if ($("cell-change")) $("cell-change").onclick = () => { $("cell-form").hidden = false; $("cell-1").focus(); };
-  if ($("cell-remove")) $("cell-remove").onclick = () => save("", "");
-}
-
-// ---------------- Record a real call (Nov 25 2026; test link only, behind REAL_CALLS_ENABLED + allowlist) ----------------
-// Its own nav item, kept apart from Practice (Bryant, Nov 30 2026). The laptop records both sides of a real cold call, uploads it in 10-second pieces as it
-// goes, then the server transcribes and grades it. Shown only when the server says this person may use it.
-const rc = { cfg: null, rec: null, stream: null, ctx: null, queue: [], seq: 0, uploading: false, t0: 0, timer: null, id: null, need: false, failed: "" };
-async function probeRealCalls(){
-  if (rc.cfg === null){ try { rc.cfg = await api("/api/realcall"); } catch { $("tabbtn-real").hidden = true; return; } } // asked again next time
-  $("tabbtn-real").hidden = !(rc.cfg && rc.cfg.allowed);
-}
-const realCallOpen = () => !$("s-realcall").hidden || !!rc.rec || (!!state.realReview && !$("s-results").hidden);
-const rcAllParty = () => (rc.cfg && rc.cfg.allParty) || [];
-function rcNeed(){ const g = $("rc-state").value, r = $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
-function rcRefresh(){ const need = rcNeed(); $("rc-ok").checked = false; $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
-function openRealCalls(){
-  state.realReview = false; show("s-realcall"); $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer";
-  const c = rc.cfg || {}, opts = (c.states || []).map((s) => `<option value="${s}">${s}</option>`).join("");
-  $("rc-setup").hidden = !c.allowed; $("rc-rec").hidden = true; $("rc-err").textContent = "";
-  if (c.allowed){
-    $("rc-state").innerHTML = `<option value="">Not sure</option>` + opts;
-    $("rc-mystate").innerHTML = `<option value="">Pick your state</option>` + opts;
-    if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
-    $("rc-mystate-row").hidden = false; $("rc-mystate").value = c.repState || ""; // always shown: it decides the consent rule, so it must be easy to correct
-    for (const x of document.querySelectorAll("input[name=rc-kind]")) x.checked = false;
-    $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
-  }
-  loadRealCallList();
-}
-$("tabbtn-real").onclick = () => { stopSpeaking(); openRealCalls(); };
-$("rc-x").onclick = () => { if (rc.rec) return toast("Stop the recording first."); loadHome(); };
-$("rc-state").onchange = $("rc-mystate").onchange = rcRefresh;
-$("rc-ok").onchange = () => { rc.tickAt = $("rc-ok").checked ? new Date().toISOString() : ""; };
-function rcPickMime(){ for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ""; }
-const rcB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
-// Uploads pieces one at a time, in order. A failed piece is tried 3 times; the recording keeps going meanwhile.
-async function rcPump(){
-  if (rc.uploading) return; rc.uploading = true;
-  try {
-    while (rc.queue.length && rc.id){
-      const { blob, seq } = rc.queue[0], mime = blob.type || rc.mime;
-      const data = await rcB64(blob); let done = false, err = null;
-      for (let t = 0; t < 3 && !done && rc.id; t++){ try { await api("/api/realcall-chunk", { id: rc.id, seq, mime, data }); done = true; } catch (e) { err = e; await new Promise((r) => setTimeout(r, 1500 * (t + 1))); } }
-      if (!done){ rc.failed = (err && err.message) || "upload failed"; break; }
-      rc.queue.shift();
-    }
-  } finally { rc.uploading = false; }
-}
-function rcStopMedia(){
-  clearInterval(rc.timer); rc.timer = null;
-  try { rc.stream && rc.stream.getTracks().forEach((t) => t.stop()); } catch {} try { rc.ctx && rc.ctx.close(); } catch {}
-  rc.stream = rc.ctx = null;
-}
-$("rc-start").onclick = async () => {
-  if (rc.starting) return; rc.starting = true; $("rc-start").disabled = true; $("rc-start").textContent = "Getting ready\u2026 not recording yet";
-  try { await rcBegin(); } finally { rc.starting = false; $("rc-start").disabled = false; $("rc-start").textContent = "Start recording this call"; }
-};
-async function rcBegin(){
-  const c = rc.cfg; $("rc-err").textContent = "";
-  try {
-    const kind = (document.querySelector("input[name=rc-kind]:checked") || {}).value || "";
-    if (!kind) throw new Error("Pick who you\u2019re calling: a new prospect or an existing customer.");
-    if (!$("rc-mystate").value) throw new Error("Pick your own state first.");
-    if ($("rc-mystate").value !== c.repState) rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) };
-    if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
-    if (rcNeed() && !$("rc-ok").checked) throw new Error("Ask him first. Check the box after he says yes.");
-    if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
-    if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
-    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
-    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, kind, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
-    rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
-    rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
-    rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
-    rc.rec.start(10000);
-    // Level meter, so the rep can see the laptop hears them.
-    try { rc.ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = rc.ctx.createAnalyser(); an.fftSize = 512; rc.ctx.createMediaStreamSource(st).connect(an); rc.an = an; } catch { rc.an = null; }
-    rc.t0 = Date.now(); const buf = new Uint8Array(512);
-    rc.timer = setInterval(() => {
-      const s = Math.floor((Date.now() - rc.t0) / 1000); $("rc-timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-      if (rc.an){ rc.an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("rc-level").style.width = Math.min(100, m * 1.6) + "%"; }
-      if (rc.failed) $("rc-status").textContent = "Upload trouble (" + rc.failed + "). It will try again when you stop.";
-      if (s >= ((rc.cfg && rc.cfg.maxSec) || 1200)){ toast("That's the 20-minute limit, so the recording stopped."); $("rc-stop").click(); }
-    }, 200);
-    $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer · recording"; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
-    $("rc-status").textContent = "Recording both sides. Keep the phone on speaker by the laptop.";
-    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201c" + rc.cfg.line + "\u201d" : ""; $("rc-no").hidden = !rc.need;
-  } catch (e) { rcStopMedia(); rc.rec = null; rc.id = null; $("rc-err").textContent = /denied|not allowed/i.test(e.message) ? "The coach needs your laptop's microphone. Click Allow when the browser asks." : e.message; }
-}
-const rcStopped = () => new Promise((res) => { if (!rc.rec || rc.rec.state === "inactive") return res(); rc.rec.onstop = () => res(); rc.rec.stop(); });
-$("rc-no").onclick = async () => {
-  const id = rc.id; rc.id = null; rc.queue = [];
-  await rcStopped(); rc.rec = null; rcStopMedia();
-  try { await api("/api/realcall-abort", { id }); toast("Deleted. Nothing was saved or graded."); } catch (e) { toast(e.message); }
-  openRealCalls();
-};
-$("rc-stop").onclick = async () => {
-  if (!rc.rec) return;
-  const seconds = rc.secs = rc.rec.state === "inactive" && rc.secs ? rc.secs : Math.round((Date.now() - rc.t0) / 1000);
-  $("rc-stop").disabled = true; $("rc-status").textContent = "Finishing the upload…";
-  await rcStopped(); rc.rec = null; rcStopMedia();
-  rc.failed = ""; while (rc.queue.length && !rc.failed){ await rcPump(); if (rc.queue.length && !rc.failed) await new Promise((r) => setTimeout(r, 300)); }
-  if (rc.failed){ $("rc-stop").disabled = false; $("rc-status").textContent = "Couldn't upload the recording (" + rc.failed + "). Tap Stop and grade to try again."; rc.rec = { state: "inactive" }; return; }
-  $("grading-art").innerHTML = icon("mic"); $("grading-msg").textContent = "Reviewing your real call\u2026"; $("grading-sub").textContent = "This takes about 2 minutes, longer for a long call. The recording is saved. Keep both tabs open."; $("grading").hidden = false;
-  try {
-    const r = await api("/api/realcall-finish", { id: rc.id, seconds });
-    state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
-    renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript, real: true }, true);
-    $("res-farmer").textContent = "Call with " + state.farmerName + (r.kind ? " · " + r.kind : ""); rc.id = null;
-  } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
-  finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("grading-sub").textContent = "This takes a few seconds."; $("rc-stop").disabled = false; }
-};
-async function loadRealCallList(){
-  const box = $("rc-list"); box.innerHTML = `<div class="empty">Loading…</div>`;
-  try {
-    const r = await api("/api/realcalls");
-    $("rc-list-h").textContent = r.leader ? "Real calls (everyone's)" : "Your real calls";
-    box.innerHTML = r.items.length ? "" : `<div class="empty">No real calls yet.</div>`;
-    for (const it of r.items){
-      const row = document.createElement("div"); row.className = "rc-item";
-      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min${it.kind ? " · " + esc(it.kind) : ""} · grade ${it.overall}${it.consent === "no" || it.consent === "unclear" ? " · <b>no consent heard</b>" : ""}</span><div class="rc-audio"></div></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-ghost" type="button" data-act="view">Review</button><button class="btn btn-ghost" type="button" data-act="play">Play</button></div>`;
-      row.querySelector('[data-act="view"]').onclick = async () => {
-        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at, real: true }, true); $("res-farmer").textContent = "Call with " + v.grower + (v.kind ? " · " + v.kind : "") + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
-      };
-      row.querySelector('[data-act="play"]').onclick = async (ev) => {
-        const b = ev.currentTarget; b.disabled = true; b.textContent = "Loading…";
-        try {
-          const parts = []; let n = 1, mime = "audio/webm";
-          for (let i = 0; i < n; i++){ const p = await api("/api/realcall-audio", { id: it.id, part: i }); n = p.parts; mime = p.mime; parts.push(Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0))); }
-          const a = document.createElement("audio"); a.controls = true; a.src = URL.createObjectURL(new Blob(parts, { type: mime }));
-          row.querySelector(".rc-audio").replaceChildren(a); a.play().catch(() => {}); b.hidden = true;
-        } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Play"; }
-      };
-      box.appendChild(row);
-    }
-  } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
-}
-
-// ---------------- My calls: dealer call review (David Powell pilot, Nov 25 2026; test link only) ----------------
-// A rep's real HubSpot calls: daily feedback and the Friday overview. Grading spends Gemini only on "Grade this day" or
-// "Build this week's overview". Shown only when the server says this person is in the pilot.
-const mc = { view: "day", busy: false };
-async function probeMyCalls(){
-  if (mc.allowed === undefined){ try { const r = await api("/api/mycalls-cfg"); mc.allowed = !!r.allowed; mc.viewAs = r.viewAs; } catch { mc.allowed = false; } }
-  if ($("me-mycalls")) $("me-mycalls").hidden = !mc.allowed;
-  if (mc.allowed) $("mc-open").querySelector(".rico").innerHTML = icon("phone");
-}
-$("mc-open").onclick = () => { show("s-mycalls"); mc.view = "day"; mcSetup(); mcLoad(); };
-$("mc-x").onclick = () => { if (mc.busy) return toast("Grading is still running. Wait for it to finish."); setTab("me"); loadHome(); };
-$("mc-day-btn").onclick = () => { mc.view = "day"; mcSetup(); mcLoad(); };
-$("mc-week-btn").onclick = () => { mc.view = "week"; mcSetup(); mcLoad(); };
-$("mc-date").onchange = () => mcLoad();
-$("mc-as").onchange = () => mcLoad();
-function mcSetup(){
-  $("mc-day-btn").className = "btn " + (mc.view === "day" ? "btn-primary" : "btn-ghost"); $("mc-week-btn").className = "btn " + (mc.view === "week" ? "btn-primary" : "btn-ghost");
-  $("mc-date-l").textContent = mc.view === "day" ? "Day" : "Week of";
-  if (mc.viewAs && !$("mc-as").options.length){ $("mc-as").innerHTML = mc.viewAs.map((e) => `<option value="${esc(e)}">${esc(e)}</option>`).join(""); $("mc-as-row").hidden = false; }
-}
-const mcMin = (s) => s < 60 ? s + "s" : Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s";
-const mcTile = (v, l) => `<div class="mc-tile"><b>${v}</b><small>${esc(l)}</small></div>`;
-function mcStats(st){
-  const days = Object.entries(st.byDay || {}).map(([d, n]) => `${esc(new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short" }))} ${n}`).join(" · ");
-  return `<div class="mc-tiles">${mcTile(st.outbound, "Outbound calls")}${mcTile(st.connectedPct + "%", "Connected (" + st.connected + ")")}${mcTile(st.voicemails, "Voicemails")}${mcTile(st.emails == null ? "–" : st.emails, "Emails")}${mcTile(st.texts == null ? "–" : st.texts, "Texts")}${mcTile(st.followUps.length, "Follow-ups set")}${mcTile(st.declines.length, "Clear declines")}</div>`
-    + (days ? `<p class="sub">Outbound by day: ${days}</p>` : "")
-    + (st.followUps.length ? `<p class="sub"><b>Follow-ups:</b> ${st.followUps.map((f) => esc(f.who) + (f.when ? " (" + esc(f.when) + ")" : "")).join(", ")}</p>` : "")
-    + (st.declines.length ? `<p class="sub"><b>Declines:</b> ${st.declines.map(esc).join(", ")}</p>` : "");
-}
-const mcChecks = (checks) => checks.length ? `<h3 class="section" style="margin-top:18px">Logging checks</h3><div class="card"><ul class="list">${checks.map((c) => `<li>${esc(c.text)}${c.who && c.who.length ? ` <span class="sub">(${c.who.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></div>` : `<p class="sub">Logging looks clean.</p>`;
-async function mcLoad(){
-  const as = $("mc-as").value || undefined, date = $("mc-date").value || undefined, box = $("mc-body");
-  box.innerHTML = `<div class="empty">Loading your HubSpot calls…</div>`;
-  try {
-    if (mc.view === "day"){
-      const r = await api("/api/mycalls", { day: date, as }); mc.day = r; if (!date) $("mc-date").value = r.day;
-      const cards = r.calls.filter((c) => c.review || c.gradable).map((c) => { const v = c.review;
-        return `<div class="mc-call"><div class="top"><span>${esc(c.contact || c.company || "Unknown contact")}${c.company && c.contact ? ` <span class="sub">· ${esc(c.company)}</span>` : ""}</span><span>${v ? v.score + "/100" : `<span class="mc-tag">not graded</span>`}</span></div>
-          <p>${esc(c.time)} · ${mcMin(c.sec)} · ${esc(c.logged || "no outcome logged")}${v ? " · " + esc(v.outcome) : ""}</p>
-          ${v ? `<p>${esc(v.summary)}</p><p><b>Next time:</b> ${esc(v.coaching_line)}</p>${(v.did_well || []).length ? `<p><b>Worked:</b> ${v.did_well.map(esc).join("; ")}</p>` : ""}<p><b>Fix first:</b> ${esc(v.fix_first)}</p>` : ""}</div>`; }).join("");
-      const others = r.calls.length - r.calls.filter((c) => c.review || c.gradable).length;
-      box.innerHTML = `${mcStats(r.stats)}
-        ${r.toGrade ? `<button class="btn btn-primary" id="mc-grade" type="button" data-ops="My calls: Grade this day">Grade this day (${r.toGrade} call${r.toGrade > 1 ? "s" : ""} of 30 s or more)</button><p class="sub" id="mc-prog"></p>` : ""}
-        <h3 class="section" style="margin-top:18px">Calls of 30 seconds or more</h3><div class="card" style="padding:4px 14px">${cards || `<div class="empty">None this day.</div>`}</div>
-        ${others ? `<p class="sub">${others} shorter or unrecorded call${others > 1 ? "s" : ""} count in the numbers above but aren't graded.</p>` : ""}
-        ${mcChecks(r.checks)}${r.tasksReadable ? "" : `<p class="sub">Tasks couldn't be read, so the callback check is off.</p>`}`;
-      if ($("mc-grade")) $("mc-grade").onclick = () => mcGradeDay(r, as);
-    } else {
-      const r = await api("/api/mycalls-week", { weekOf: date, as }); mcWeek(r, as);
-    }
-  } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
-}
-async function mcGradeDay(r, as){
-  if (mc.busy) return; mc.busy = true; $("mc-grade").disabled = true;
-  const todo = r.calls.filter((c) => c.gradable && !c.review); let n = 0, failed = 0;
-  for (const c of todo){ $("mc-prog").textContent = `Grading ${++n} of ${todo.length}…`; try { await api("/api/mycalls-grade", { id: c.id, as }); } catch (e) { failed++; } }
-  mc.busy = false; if (failed) toast(`${failed} call${failed > 1 ? "s" : ""} couldn't be graded.`); mcLoad();
-}
-function mcWeek(r, as){
-  if (!$("mc-date").value) $("mc-date").value = r.week;
-  const o = r.overview, box = $("mc-body"), gaps = r.checks.map((c) => c.text);
-  box.innerHTML = `<p class="sub">Week of ${esc(new Date(r.week + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }))} · ${r.graded} of ${r.gradable} calls graded${o ? " · overview built " + esc(when(o.builtAt)) : ""}</p>
-    ${mcStats(r.stats)}
-    <button class="btn ${o ? "btn-ghost" : "btn-primary"}" id="mc-build" type="button" data-ops="My calls: Build week">${o ? "Rebuild" : "Build"} this week's overview</button>
-    <h3 class="section" style="margin-top:18px">Key pipeline observations</h3>
-    <div class="card" style="padding:4px 14px">${r.observations.map((x) => `<div class="mc-call"><div class="top"><span>${esc(x.who)}${x.company && x.company !== x.who ? ` <span class="sub">· ${esc(x.company)}</span>` : ""}</span><span class="sub">${x.calls} call${x.calls > 1 ? "s" : ""}</span></div><p>${esc(x.line)}</p></div>`).join("") || `<div class="empty">No calls this week.</div>`}</div>
-    <div class="mc-two" style="margin-top:18px">
-      <div class="card"><div style="font-weight:800">What's working</div><ul class="list">${o ? o.working.map((x) => `<li>${esc(x)}</li>`).join("") : `<li class="sub">Build the overview to see this.</li>`}</ul></div>
-      <div class="card"><div style="font-weight:800">What to improve</div><ul class="list">${(o ? o.improve : []).map((x) => `<li>${esc(x)}</li>`).join("")}${gaps.map((x) => `<li>Logging: ${esc(x)}</li>`).join("")}${!o && !gaps.length ? `<li class="sub">Build the overview to see this.</li>` : ""}</ul></div>
-    </div>
-    <h3 class="section" style="margin-top:18px">Recurring requests</h3>
-    ${o && o.requests.length ? `<div class="card" style="overflow-x:auto"><table class="mc-table"><tr><th>Request</th><th>Who keeps asking</th><th>What I need to get</th></tr>${o.requests.map((q) => `<tr><td>${esc(q.request)}</td><td>${q.who.map(esc).join(", ")}</td><td>${esc(q.need)}</td></tr>`).join("")}</table></div>` : `<p class="sub">${o ? "No request came up more than once." : "Build the overview to see this."}</p>`}`;
-  $("mc-build").onclick = async () => { const b = $("mc-build"); b.disabled = true; b.textContent = "Building…"; try { mcWeek(await api("/api/mycalls-week", { weekOf: r.week, as, build: true }), as); } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Build this week's overview"; } };
 }
 
 // ---------------- History ----------------
@@ -3048,10 +2678,6 @@ function mockCard(m){
   let inner = "";
   if (m.kind === "text") {
     inner = `<div class="mk-head"><b>${esc(m.fromName || "Unknown")}</b><small>${esc(m.number || "")}</small></div><div class="mk-bubble">${esc(m.body || "")}</div>`;
-  } else if (m.kind === "call") { // an incoming call screen (Nov 23 2026: spoofed caller ID lessons)
-    inner = `<div class="mk-call"><small>Incoming call</small><div class="mk-callav" aria-hidden="true">${esc(((m.name || "?").replace(/^Maybe:\s*/, "").match(/[A-Za-z]/) || ["?"])[0].toUpperCase())}</div><b>${esc(m.name || "Unknown")}</b><div>${esc(m.number || "")}</div>${m.where ? `<small>${esc(m.where)}</small>` : ""}<div class="mk-callbtns"><span class="mk-dec">Decline</span><span class="mk-acc">Accept</span></div></div>`;
-  } else if (m.kind === "prompt") { // a sign-in approval prompt on the phone (MFA fatigue lessons)
-    inner = `<div class="mk-prompt"><small>${esc(m.app || "")}</small><b>${esc(m.title || "")}</b>${lines(m.lines)}<div class="mk-pbtns">${(m.buttons || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>`;
   } else if (m.kind === "page") {
     inner = `<div class="mk-url"><span aria-hidden="true">🔒</span>${esc(m.url || "")}</div><div class="mk-page"><b>${esc(m.title || "")}</b>${lines(m.lines)}${(m.fields || []).map((f) => `<div class="mk-field">${esc(f)}</div>`).join("")}${m.button ? `<div class="mk-btn">${esc(m.button)}</div>` : ""}</div>`;
   } else {
@@ -3211,7 +2837,6 @@ async function getBriefing(){
     $("brief-text").innerHTML = sceneCard(r.scene, true) + `<p style="margin:6px 0 0">${esc(r.briefing)}</p>`;
     $("brief-tough").textContent = `How tough: ${r.toughness}. Say "coach me" any time for a quick tip.`;
     show("s-brief"); say(r.briefing, "coach", undefined, prefetchFirstTurn);
-    loadPhone();
   } catch (e) { $("setup-err").textContent = e.message; }
 }
 $("setup-btn").onclick = () => { state.checkpoint = false; getBriefing(); };
@@ -3291,7 +2916,7 @@ function openMatchup(){
   window.scrollTo(0, 0);
 }
 
-$("brief-x").onclick = $("brief-cancel").onclick = () => { stopSpeaking(); if (state.phoneCall) hangPhone(true); loadHome(); };
+$("brief-x").onclick = $("brief-cancel").onclick = () => { stopSpeaking(); loadHome(); };
 $("call-btn").onclick = () => { stopSpeaking(); startCall(); };
 
 const isCoach = (t) => /^Coach:/i.test(t);
@@ -3788,11 +3413,11 @@ $("end-yes").onclick = async () => {
   const job = { rollToken: state.rollToken, transcript: state.transcript, startedAt: state.startedAt, checkpoint: state.checkpoint, saveId: state.saveId,
     farmerName: state.farmerName, callPlayName: state.callPlayName, voice: state.voice || null, dropReason: state.dropReason || null, reconnects: state.reconnects || 0, cutOff: cut, at: Date.now() };
   store.set("sc_pending_call", JSON.stringify(job));
-  try { renderResults(await api("/api/grade", gradeBody(job))); store.del("sc_pending_call"); }
+  try { const g = await api("/api/grade", gradeBody(job)); store.del("sc_pending_call"); if (g.unfinished){ toast(g.message); return loadHome(); } renderResults(g); }
   catch (e) { state.ended = false; state.timer = setInterval(tick, 1000); setStatus(e.message, "err"); phase("idle"); toast(e.message); }
   finally { $("grading").hidden = true; }
 };
-const gradeBody = (j) => ({ rollToken: j.rollToken, transcript: j.transcript, startedAt: j.startedAt, checkpoint: j.checkpoint, saveId: j.saveId, voice: j.voice, dropReason: j.dropReason, reconnects: j.reconnects, cutOff: !!j.cutOff, phoneSession: j.phoneSession || undefined });
+const gradeBody = (j) => ({ rollToken: j.rollToken, transcript: j.transcript, startedAt: j.startedAt, checkpoint: j.checkpoint, saveId: j.saveId, voice: j.voice, dropReason: j.dropReason, reconnects: j.reconnects, cutOff: !!j.cutOff });
 // The call ended on the farmer's words right after the line froze or dropped (in the last 90 seconds, or while it was
 // still reconnecting): the rep never got to answer, so the grader is told not to mark him down for the missing end.
 function cutOffEnd(){
@@ -3813,7 +3438,7 @@ $("pending-grade").onclick = async () => {
   const j = pendingCall(); if (!j) return offerPendingCall();
   state.farmerName = j.farmerName || ""; state.callPlayName = j.callPlayName || ""; state.saveId = j.saveId;
   $("grading-art").innerHTML = Art.mascot("think", 110); $("grading").hidden = false;
-  try { const r = await api("/api/grade", gradeBody(j)); store.del("sc_pending_call"); show("s-results"); renderResults(r); }
+  try { const r = await api("/api/grade", gradeBody(j)); store.del("sc_pending_call"); if (r.unfinished){ toast(r.message); $("pending-call").hidden = true; return; } show("s-results"); renderResults(r); }
   catch (e) { toast(e.message); if (/expired/i.test(e.message)) { store.del("sc_pending_call"); $("pending-call").hidden = true; } }
   finally { $("grading").hidden = true; }
 };
@@ -3864,6 +3489,141 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
 }
 $("again-btn").onclick = () => { if (state.realReview) return; stopSpeaking(); startCall(); };
 $("res-done").onclick = () => { if (state.realReview){ stopSpeaking(); return openRealCalls(); } if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
+
+// ---------------- Record a real call (Nov 25 2026) ----------------
+// Its own nav item, kept apart from Practice (Bryant, Nov 30 2026). The laptop records both sides of a real cold call, uploads it in 10-second pieces as it
+// goes, then the server transcribes and grades it. Shown only when the server says this person may use it.
+const rc = { cfg: null, rec: null, stream: null, ctx: null, queue: [], seq: 0, uploading: false, t0: 0, timer: null, id: null, need: false, failed: "" };
+async function probeRealCalls(){
+  if (rc.cfg === null){ try { rc.cfg = await api("/api/realcall"); } catch { $("tabbtn-real").hidden = true; return; } } // asked again next time
+  $("tabbtn-real").hidden = !(rc.cfg && rc.cfg.allowed);
+}
+const realCallOpen = () => !$("s-realcall").hidden || !!rc.rec || (!!state.realReview && !$("s-results").hidden);
+const rcAllParty = () => (rc.cfg && rc.cfg.allParty) || [];
+function rcNeed(){ const g = $("rc-state").value, r = $("rc-mystate").value; return !g || rcAllParty().includes(g) || !r || rcAllParty().includes(r); }
+function rcRefresh(){ const need = rcNeed(); $("rc-ok").checked = false; $("rc-disc").hidden = !need; $("rc-line").textContent = need ? "\u201c" + rc.cfg.line + "\u201d" : ""; }
+function openRealCalls(){
+  state.realReview = false; show("s-realcall"); $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer";
+  const c = rc.cfg || {}, opts = (c.states || []).map((s) => `<option value="${s}">${s}</option>`).join("");
+  $("rc-setup").hidden = !c.allowed; $("rc-rec").hidden = true; $("rc-err").textContent = "";
+  if (c.allowed){
+    $("rc-state").innerHTML = `<option value="">Not sure</option>` + opts;
+    $("rc-mystate").innerHTML = `<option value="">Pick your state</option>` + opts;
+    if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
+    $("rc-mystate-row").hidden = false; $("rc-mystate").value = c.repState || ""; // always shown: it decides the consent rule, so it must be easy to correct
+    for (const x of document.querySelectorAll("input[name=rc-kind]")) x.checked = false;
+    $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
+  }
+  loadRealCallList();
+}
+$("tabbtn-real").onclick = () => { stopSpeaking(); openRealCalls(); };
+$("rc-x").onclick = () => { if (rc.rec) return toast("Stop the recording first."); loadHome(); };
+$("rc-state").onchange = $("rc-mystate").onchange = rcRefresh;
+$("rc-ok").onchange = () => { rc.tickAt = $("rc-ok").checked ? new Date().toISOString() : ""; };
+function rcPickMime(){ for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ""; }
+const rcB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
+// Uploads pieces one at a time, in order. A failed piece is tried 3 times; the recording keeps going meanwhile.
+async function rcPump(){
+  if (rc.uploading) return; rc.uploading = true;
+  try {
+    while (rc.queue.length && rc.id){
+      const { blob, seq } = rc.queue[0], mime = blob.type || rc.mime;
+      const data = await rcB64(blob); let done = false, err = null;
+      for (let t = 0; t < 3 && !done && rc.id; t++){ try { await api("/api/realcall-chunk", { id: rc.id, seq, mime, data }); done = true; } catch (e) { err = e; await new Promise((r) => setTimeout(r, 1500 * (t + 1))); } }
+      if (!done){ rc.failed = (err && err.message) || "upload failed"; break; }
+      rc.queue.shift();
+    }
+  } finally { rc.uploading = false; }
+}
+function rcStopMedia(){
+  clearInterval(rc.timer); rc.timer = null;
+  try { rc.stream && rc.stream.getTracks().forEach((t) => t.stop()); } catch {} try { rc.ctx && rc.ctx.close(); } catch {}
+  rc.stream = rc.ctx = null;
+}
+$("rc-start").onclick = async () => {
+  if (rc.starting) return; rc.starting = true; $("rc-start").disabled = true; $("rc-start").textContent = "Getting ready\u2026 not recording yet";
+  try { await rcBegin(); } finally { rc.starting = false; $("rc-start").disabled = false; $("rc-start").textContent = "Start recording this call"; }
+};
+async function rcBegin(){
+  const c = rc.cfg; $("rc-err").textContent = "";
+  try {
+    const kind = (document.querySelector("input[name=rc-kind]:checked") || {}).value || "";
+    if (!kind) throw new Error("Pick who you\u2019re calling: a new prospect or an existing customer.");
+    if (!$("rc-mystate").value) throw new Error("Pick your own state first.");
+    if ($("rc-mystate").value !== c.repState) rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) };
+    if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
+    if (rcNeed() && !$("rc-ok").checked) throw new Error("Ask him first. Check the box after he says yes.");
+    if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
+    if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
+    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, kind, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
+    rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
+    rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
+    rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
+    rc.rec.start(10000);
+    // Level meter, so the rep can see the laptop hears them.
+    try { rc.ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = rc.ctx.createAnalyser(); an.fftSize = 512; rc.ctx.createMediaStreamSource(st).connect(an); rc.an = an; } catch { rc.an = null; }
+    rc.t0 = Date.now(); const buf = new Uint8Array(512);
+    rc.timer = setInterval(() => {
+      const s = Math.floor((Date.now() - rc.t0) / 1000); $("rc-timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      if (rc.an){ rc.an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("rc-level").style.width = Math.min(100, m * 1.6) + "%"; }
+      if (rc.failed) $("rc-status").textContent = "Upload trouble (" + rc.failed + "). It will try again when you stop.";
+      if (s >= ((rc.cfg && rc.cfg.maxSec) || 1200)){ toast("That's the 20-minute limit, so the recording stopped."); $("rc-stop").click(); }
+    }, 200);
+    $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer · recording"; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
+    $("rc-status").textContent = "Recording both sides. Keep the phone on speaker by the laptop.";
+    $("rc-disc2").hidden = !rc.need; $("rc-line2").textContent = rc.need ? "\u201c" + rc.cfg.line + "\u201d" : ""; $("rc-no").hidden = !rc.need;
+  } catch (e) { rcStopMedia(); rc.rec = null; rc.id = null; $("rc-err").textContent = /denied|not allowed/i.test(e.message) ? "The coach needs your laptop's microphone. Click Allow when the browser asks." : e.message; }
+}
+const rcStopped = () => new Promise((res) => { if (!rc.rec || rc.rec.state === "inactive") return res(); rc.rec.onstop = () => res(); rc.rec.stop(); });
+$("rc-no").onclick = async () => {
+  const id = rc.id; rc.id = null; rc.queue = [];
+  await rcStopped(); rc.rec = null; rcStopMedia();
+  try { await api("/api/realcall-abort", { id }); toast("Deleted. Nothing was saved or graded."); } catch (e) { toast(e.message); }
+  openRealCalls();
+};
+$("rc-stop").onclick = async () => {
+  if (!rc.rec) return;
+  const seconds = rc.secs = rc.rec.state === "inactive" && rc.secs ? rc.secs : Math.round((Date.now() - rc.t0) / 1000);
+  $("rc-stop").disabled = true; $("rc-status").textContent = "Finishing the upload…";
+  await rcStopped(); rc.rec = null; rcStopMedia();
+  rc.failed = ""; while (rc.queue.length && !rc.failed){ await rcPump(); if (rc.queue.length && !rc.failed) await new Promise((r) => setTimeout(r, 300)); }
+  if (rc.failed){ $("rc-stop").disabled = false; $("rc-status").textContent = "Couldn't upload the recording (" + rc.failed + "). Tap Stop and grade to try again."; rc.rec = { state: "inactive" }; return; }
+  $("grading-art").innerHTML = icon("mic"); $("grading-msg").textContent = "Reviewing your real call\u2026"; $("grading-sub").textContent = "This takes about 2 minutes, longer for a long call. The recording is saved. Keep both tabs open."; $("grading").hidden = false;
+  try {
+    const r = await api("/api/realcall-finish", { id: rc.id, seconds });
+    state.farmerName = $("rc-grower").value.trim() || "the grower"; state.callPlayName = "Real call";
+    renderResults({ overall: r.overall, grade: r.grade, transcript: r.transcript, real: true }, true);
+    $("res-farmer").textContent = "Call with " + state.farmerName + (r.kind ? " · " + r.kind : ""); rc.id = null;
+  } catch (e) { toast(e.message); $("rc-status").textContent = e.message; rc.rec = { state: "inactive" }; } // the recording is saved: Stop and grade tries again
+  finally { $("grading").hidden = true; $("grading-msg").textContent = "Grading your call\u2026"; $("grading-sub").textContent = "This takes a few seconds."; $("rc-stop").disabled = false; }
+};
+async function loadRealCallList(){
+  const box = $("rc-list"); box.innerHTML = `<div class="empty">Loading…</div>`;
+  try {
+    const r = await api("/api/realcalls");
+    $("rc-list-h").textContent = r.leader ? "Real calls (everyone's)" : "Your real calls";
+    box.innerHTML = r.items.length ? "" : `<div class="empty">No real calls yet.</div>`;
+    for (const it of r.items){
+      const row = document.createElement("div"); row.className = "rc-item";
+      row.innerHTML = `<div style="flex:1"><b>${esc(it.grower)}${it.state ? " · " + esc(it.state) : ""}</b><span class="sub">${it.rep ? esc(it.rep) + " · " : ""}${when(it.at)} · ${Math.round(it.seconds / 60)} min${it.kind ? " · " + esc(it.kind) : ""} · grade ${it.overall}${it.consent === "no" || it.consent === "unclear" ? " · <b>no consent heard</b>" : ""}</span><div class="rc-audio"></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><button class="btn btn-ghost" type="button" data-act="view">Review</button><button class="btn btn-ghost" type="button" data-act="play">Play</button></div>`;
+      row.querySelector('[data-act="view"]').onclick = async () => {
+        try { const v = await api("/api/realcall-view", { id: it.id }); state.farmerName = v.grower; state.callPlayName = "Real call"; renderResults({ overall: v.overall, grade: v.grade, transcript: v.transcript, at: v.at, real: true }, true); $("res-farmer").textContent = "Call with " + v.grower + (v.kind ? " · " + v.kind : "") + (v.rep ? " · " + v.rep : ""); } catch (e) { toast(e.message); }
+      };
+      row.querySelector('[data-act="play"]').onclick = async (ev) => {
+        const b = ev.currentTarget; b.disabled = true; b.textContent = "Loading…";
+        try {
+          const parts = []; let n = 1, mime = "audio/webm";
+          for (let i = 0; i < n; i++){ const p = await api("/api/realcall-audio", { id: it.id, part: i }); n = p.parts; mime = p.mime; parts.push(Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0))); }
+          const a = document.createElement("audio"); a.controls = true; a.src = URL.createObjectURL(new Blob(parts, { type: mime }));
+          row.querySelector(".rc-audio").replaceChildren(a); a.play().catch(() => {}); b.hidden = true;
+        } catch (e) { toast(e.message); b.disabled = false; b.textContent = "Play"; }
+      };
+      box.appendChild(row);
+    }
+  } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
 
 // ---------------- Sign in ----------------
 $("signin-btn").onclick = async () => {
