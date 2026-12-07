@@ -881,6 +881,11 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
         <div class="fcard" id="pr-farmer"></div>
         <div style="font-weight:800;margin-top:14px">How tough?</div>
         <div class="seg" id="tough" style="margin-top:8px"></div>
+        <div id="plan-box" style="margin-top:14px"><div style="font-weight:800">His farm plan <span class="sub" style="font-weight:400">(optional)</span></div>
+          <p class="sub" style="margin:4px 0 8px">Add a grower's plan (PDF, photo or CSV) and the farmer talks from his real passes. The file isn't kept.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn btn-ghost" for="plan-file" style="margin:0;flex:1;min-width:140px;text-align:center">Add a plan</label><input type="file" id="plan-file" accept=".pdf,.csv,.txt,image/*" hidden>
+          <button class="btn btn-ghost" id="plan-sample" type="button" style="margin:0;flex:1;min-width:140px">Use the sample plan [Test]</button></div>
+          <div class="sub" id="plan-chip" role="status" style="margin-top:8px"></div></div>
         <label class="toggle" style="margin-top:12px"><span><b style="color:var(--char)">Live voice</b>: talk naturally and interrupt him</span><input type="checkbox" id="live-pref"></label>
         <div class="err" id="setup-err" style="margin-top:12px"></div>
         <button class="btn btn-primary" id="setup-btn" data-ops="Practice: Start call">Start call</button>
@@ -1273,7 +1278,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v300832e8ea"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v3ab4546975"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2918,12 +2923,27 @@ $("done-btn").onclick = () => { stopSpeaking(); state.tab = "learn"; loadHome();
 $("done-review").onclick = () => { stopSpeaking(); openHistory(state.lastLessonId, "done"); };
 
 // ---------------- Practice call ----------------
+// A grower's farm plan (Tyler Wille, Dec 7 2026): read on the server, kept only as the passes it pulled out.
+function planChip(s){
+  state.planToken = s ? s.planToken : null;
+  $("plan-chip").innerHTML = s ? `<b>${esc(s.summary.label)}</b>: ${s.summary.passes} passes${s.summary.crops.length ? " on " + esc(s.summary.crops.join(" and ")) : ""}. <button class="linkbtn" id="plan-x" type="button">Remove</button>` : "";
+  if (s) $("plan-x").onclick = () => planChip(null);
+}
+$("plan-file").onchange = async () => {
+  const f = $("plan-file").files[0]; $("plan-file").value = ""; if (!f) return;
+  if (f.size > 10e6) return toast("That file is over 10 MB.");
+  $("plan-chip").textContent = "Reading his plan\u2026";
+  try { const data = await new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(String(rd.result).split(",")[1] || ""); rd.onerror = no; rd.readAsDataURL(f); });
+    planChip(await api("/api/plan-extract", { name: f.name.replace(/\.[^.]+$/, ""), mime: f.type || (/\.csv$/i.test(f.name) ? "text/csv" : ""), data })); }
+  catch (e) { $("plan-chip").textContent = e.message; }
+};
+$("plan-sample").onclick = async () => { try { planChip(await api("/api/plan-sample")); } catch (e) { toast(e.message); } };
 async function getBriefing(){
   $("setup-err").textContent = "";
   try {
     const r = state.visit
       ? await api("/api/visit-start", { companyId: state.visit.id, farmerId: state.farmerId, toughness: state.toughness, playId: state.callPlay || "play1" })
-      : await api("/api/start", { farmerId: state.farmerId, toughness: state.toughness, playId: state.callPlay || "play1" });
+      : await api("/api/start", { farmerId: state.farmerId, toughness: state.toughness, playId: state.callPlay || "play1", planToken: state.planToken || undefined });
     state.callPlayName = r.play ? `${r.play.name}: ${r.play.short}` : "";
     $("brief-mission").innerHTML = ((r.play && r.play.mission) || []).map((m) => `<li>${esc(m)}</li>`).join("");
     state.rollToken = r.rollToken; state.farmerName = r.farmerName; state.scene = r.scene;
