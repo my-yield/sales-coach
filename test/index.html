@@ -1328,7 +1328,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v419dff15e7"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v174f9b0586"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2354,7 +2354,7 @@ async function mcLoad(){
       const cards = shown.map((c, i) => { const v = c.review, open = v && !v.not_graded;
         return `<div class="mc-call${open ? " mc-open" : ""}" data-i="${i}"${open ? ` role="button" tabindex="0" aria-label="Open the review of the call with ${esc(c.contact || c.company || "unknown contact")}"` : ""}><div class="top"><span>${esc(c.contact || c.company || "Unknown contact")}${c.company && c.contact ? ` <span class="sub">· ${esc(c.company)}</span>` : ""}${v && v.new ? `<span class="mc-dot" aria-label="new"></span>` : ""}</span><span>${open ? v.score + "/100" : `<span class="mc-tag">not graded</span>`}</span></div>
           <p>${esc(c.time)} · ${mcMin(c.sec)} · ${esc(c.logged || "no outcome logged")}${v ? " · " + esc(v.outcome) : ""}</p>
-          ${v && v.not_graded ? `<p class="sub">${esc(v.not_graded)}</p>` : v ? `<p>${esc(v.summary)}</p><p><b>Next time:</b> ${esc(v.coaching_line)}</p>${(v.did_well || []).length ? `<p><b>Worked:</b> ${v.did_well.map(esc).join("; ")}</p>` : ""}<p><b>Fix first:</b> ${esc(v.fix_first)}</p>` : ""}</div>`; }).join("");
+          ${v && v.not_graded ? `<p class="sub">${esc(v.not_graded)}</p>` : v ? `<p>${esc(v.summary)}</p><p><b>Next time:</b> ${esc(v.coaching_line)}</p>${(v.did_well || []).length ? `<p><b>Worked:</b> ${v.did_well.map((s) => esc(String(s).replace(/[.;\s]+$/, ""))).join("; ")}</p>` : ""}<p><b>Fix first:</b> ${esc(v.fix_first)}</p>` : ""}</div>`; }).join("");
       const others = r.calls.length - r.calls.filter((c) => c.review || c.gradable).length;
       box.innerHTML = `${mcAgBox()}${mcStats(r.stats)}
         ${r.toGrade ? `<button class="btn btn-primary" id="mc-grade" type="button" data-ops="My calls: Grade this day">Grade this day (${r.toGrade} call${r.toGrade > 1 ? "s" : ""} of 30 s or more)</button><p class="sub" id="mc-prog"></p>` : ""}
