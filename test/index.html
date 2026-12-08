@@ -1329,7 +1329,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v51381d82dd"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v03c732cb3c"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2292,7 +2292,7 @@ function renderMe(){
 // "Build this week's overview". Shown only when the server says this person is in the pilot.
 const mc = { view: "day", busy: false };
 async function probeMyCalls(){
-  if (mc.allowed === undefined){ try { const r = await api("/api/mycalls-cfg"); mc.allowed = !!r.allowed; mc.viewAs = r.viewAs; mc.newCount = r.newCount || 0; mc.ag = r.autograde || null; } catch { mc.allowed = false; } }
+  if (mc.allowed === undefined){ try { mc.cfgP = mc.cfgP || api("/api/mycalls-cfg"); const r = await mc.cfgP; mc.allowed = !!r.allowed; mc.viewAs = r.viewAs; mc.newCount = r.newCount || 0; mc.ag = r.autograde || null; } catch { mc.allowed = false; } }
   if ($("me-mycalls")) $("me-mycalls").hidden = !mc.allowed;
   if (mc.allowed) $("mc-open").querySelector(".rico").innerHTML = icon("phone");
   mcDot();
@@ -2303,7 +2303,8 @@ function mcDot(){
   if (mc.newCount && !d) b.insertAdjacentHTML("beforeend", `<span class="mc-dot" aria-label="${mc.newCount} new graded call${mc.newCount > 1 ? "s" : ""}"></span>`);
   if (!mc.newCount && d) d.parentNode.removeChild(d);
 }
-$("mc-open").onclick = () => { show("s-mycalls"); mc.view = "day"; mcSetup(); mcLoad(); };
+// Wait for the who-can-see-what answer first, so a leader opening it early still gets View as (Dec 8 2026).
+$("mc-open").onclick = async () => { show("s-mycalls"); mc.view = "day"; if (mc.cfgP) { try { await mc.cfgP; } catch {} } mcSetup(); mcLoad(); };
 $("mc-x").onclick = () => { if (mc.busy) return toast("Grading is still running. Wait for it to finish."); setTab("me"); loadHome(); };
 // Owner only (test link): the auto-grade timer's status and switch.
 function mcAgBox(){
@@ -2346,6 +2347,7 @@ function mcStats(st){
 }
 const mcChecks = (checks) => checks.length ? `<h3 class="section" style="margin-top:18px">Logging checks</h3><div class="card"><ul class="list">${checks.map((c) => `<li>${esc(c.text)}${c.who && c.who.length ? ` <span class="sub">(${c.who.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></div>` : `<p class="sub">Logging looks clean.</p>`;
 async function mcLoad(){
+  if (mc.cfgP) { try { await mc.cfgP; } catch {} } mcSetup();
   const as = $("mc-as").value || undefined, date = $("mc-date").value || undefined, box = $("mc-body");
   box.innerHTML = `<div class="empty">Loading your HubSpot calls…</div>`;
   try {
