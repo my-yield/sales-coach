@@ -84,6 +84,8 @@ svg.i{width:22px;height:22px;flex:none}
 .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:640px){.mc-two{grid-template-columns:1fr}}
 .mc-table{width:100%;border-collapse:collapse;font-size:14px} .mc-table th,.mc-table td{text-align:left;padding:8px;border-top:1px solid var(--line);vertical-align:top}
 .mc-seg{display:flex;gap:8px;margin:10px 0} .mc-seg button{flex:1}
+.mc-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--err);margin-left:6px;vertical-align:middle} .mc-open{cursor:pointer} .mc-open:hover .top>span:first-child{text-decoration:underline}
+.mc-ag{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--card)} .mc-ag.warn{border-color:var(--err)}
 .err{color:var(--err);font-weight:600;font-size:14px;min-height:20px;margin:4px 0 10px}
 
 /* Top bar */
@@ -101,7 +103,7 @@ svg.i{width:22px;height:22px;flex:none}
 /* Tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:flex;justify-content:space-around}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.02em}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 8px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em} /* --muted: 6:1 on white (WCAG AA), Dec 7 2026 */
 .tab svg.i{width:26px;height:26px}
 .tab[aria-current="page"]{color:var(--blue)}
 .tab[aria-current="page"] .tabicon{background:var(--blue-50);border-radius:12px}
@@ -262,6 +264,11 @@ textarea.said:focus{border-color:var(--blue)}
 .mock .mk-page{text-align:center;padding:4px 10px}.mock .mk-page p{margin:4px 0;color:var(--ink-2)}
 .mock .mk-field{border:1px solid var(--line);border-radius:6px;padding:8px;margin:8px 0;text-align:left;color:var(--faint)}
 .mock .mk-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:7px 18px;margin-top:6px;font-weight:700}
+.mock .mk-call{text-align:center;padding:2px 6px}.mock .mk-call small{display:block;color:var(--ink-2);font-size:12.5px}.mock .mk-call b{display:block;font-size:19px;margin:6px 0 2px;overflow-wrap:anywhere}.mock .mk-call div{color:var(--ink-2)}
+.mock .mk-callav{width:52px;height:52px;border-radius:50%;background:var(--stone);color:var(--ink)!important;font-weight:800;font-size:22px;line-height:52px;margin:8px auto 0}
+.mock .mk-callbtns{display:flex;justify-content:center;gap:28px;margin-top:12px}.mock .mk-callbtns span{border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;color:#fff}.mock .mk-dec{background:#B42318}.mock .mk-acc{background:#067647}
+.mock .mk-prompt{text-align:center;padding:2px 6px}.mock .mk-prompt small{display:block;color:var(--ink-2);font-size:12.5px}.mock .mk-prompt b{display:block;font-size:17px;margin:4px 0 6px}.mock .mk-prompt p{margin:2px 0;color:var(--ink-2)}
+.mock .mk-pbtns{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}.mock .mk-pbtns span{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-weight:700;font-size:13px}
 .scene .cardnote{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-2)}
 .facts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
 .facts li{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink-2);font-weight:500}
@@ -495,7 +502,7 @@ h1,h2,h3,.q,.unit h2,h3.section{color:var(--char);letter-spacing:-.02em}
 .qhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap} .qhead b{color:var(--char)}
 .today .tstreak svg{color:var(--gold-d)}
 .wkstrip{display:flex;justify-content:space-between;margin:12px 4px 0}
-.wkday{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--faint)}
+.wkday{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted)}
 .wkday i{width:32px;height:32px;border-radius:50%;background:var(--line-2);display:grid;place-items:center;color:#fff;font-style:normal}
 .wkday.done i{background:var(--gold);color:var(--char)} .wkday.now{color:var(--char)} .wkday.now i{box-shadow:0 0 0 2px var(--char)}
 .wkday i svg{width:14px;height:14px}
@@ -554,7 +561,7 @@ h1,h2,h3,.q,.unit h2,h3.section{color:var(--char);letter-spacing:-.02em}
 .matchup .mtitle{font-size:18px;font-weight:800;margin:6px 0 12px}
 /* Start stays in reach above the tab bar, so the whole matchup works without scrolling to find it. */
 .matchup #setup-btn{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-@media (min-width:1080px){.matchup #setup-btn{bottom:16px}}
+@media (min-width:1000px){.matchup #setup-btn{bottom:16px}}
 .matchup .mtitle .realnote{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue);margin-top:6px} .matchup .mtitle .realnote .micon{width:16px;height:16px}
 .matchup .mtitle small{display:block;font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .faces{display:flex;gap:4px;padding:2px 0 4px}
@@ -591,7 +598,7 @@ h1,h2,h3,.q,.unit h2,h3.section{color:var(--char);letter-spacing:-.02em}
 .rbrow{display:flex;align-items:center;gap:10px;padding:7px 4px;border-radius:8px;font-size:14px;font-weight:700;color:var(--char)}
 .rbrow.you{background:var(--blue-50)} .rbrow .rn{width:18px;text-align:center;color:var(--ink-2)} .rbrow .rv{margin-left:auto;color:var(--ink-2);font-weight:600}
 .rbrow .av{width:28px;height:28px;font-size:11px}
-@media (min-width:1080px){
+@media (min-width:1000px){
   #s-home .topbar .wrap{max-width:none;padding:0 28px}
   #s-home .tabs{top:61px;bottom:0;right:auto;width:228px;border-top:0;border-right:1px solid var(--line);padding:18px 12px;background:#fff}
   #s-home .tabs .wrap{flex-direction:column;justify-content:flex-start;gap:6px;max-width:none;padding:0}
@@ -754,6 +761,45 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .hs-device button{border:0;border-radius:99px;min-height:40px;padding:6px 14px;background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .hs-device button[aria-pressed="true"]{background:var(--brand,#2b3a8c);color:#fff}
 .hs-missing{display:inline-block;text-align:left;margin:8px 0 0;padding-left:20px}
+
+/* Desktop and tablet (Dec 7 2026, test link). Phones (under 760px) are unchanged.
+   760+: home tabs and list screens get wider, with lists in two columns.
+   1000+: sidebar nav; the practice-call transcript docks beside the call; the grade sits beside the transcript.
+   1280+: the progress rail comes back on the right. */
+@media (min-width:760px){
+  #tab-practice, #tab-me, #tab-board, #s-mycalls > .wrap, #s-realcall > .wrap{max-width:760px}
+  #s-home .topbar .wrap, #s-home .tabs .wrap, #tab-learn{max-width:760px}
+  .playtiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .playtiles > *{margin:0}
+  .statgrid{grid-template-columns:repeat(4,1fr)}
+  #me-hist{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  #mc-body .mc-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  #mc-body .mc-list > .mc-call:nth-child(2){border-top:0}
+  #mc-body .mc-list > .empty{grid-column:1 / -1}
+}
+@media (min-width:1000px) and (max-width:1279px){
+  .rail{display:none !important}
+  main.home{grid-template-columns:minmax(0,760px)}
+}
+@media (min-width:1280px){
+  main.home{grid-template-columns:minmax(0,760px) 340px}
+}
+@media (min-width:1000px){
+  /* Practice call: the transcript (with the coach's cards) stays open on the right; the call stays on the left. */
+  html.incall #log-sheet.docked{position:fixed;inset:0 0 0 auto;width:420px;background:none;display:flex;align-items:stretch;justify-content:stretch;animation:none;z-index:9}
+  html.incall #log-sheet.docked .sheet{max-width:none;max-height:none;height:100dvh;border-radius:0;border-left:1px solid var(--line);box-shadow:none;padding:16px 18px 24px;animation:none}
+  html.incall #log-sheet.docked #log-x{display:none}
+  html.incall #s-call{padding-right:420px}
+  html.incall .calldock{right:420px}
+  html.incall #cc-btn, html.incall #cc-btn + span{display:none}
+  /* Call review: score and coaching on the left, transcript on the right (it scrolls on its own). */
+  #s-results > .wrap{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  #s-results > .wrap > *{grid-column:1;min-width:0}
+  #s-results > .wrap > #res-tx-card{grid-column:2;grid-row:1 / span 12;position:sticky;top:16px;max-height:calc(100dvh - 120px);overflow-y:auto;margin-top:0}
+  #s-results > .wrap > .card:first-child{margin-top:0}
+  #s-results .dock .wrap{max-width:560px}
+  #s-mycalls > .wrap, #s-realcall > .wrap{max-width:960px}
+}
 </style>
 </head>
 <body>
@@ -1060,16 +1106,12 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <p class="sub" style="margin:0 0 12px">Open this on your laptop. Put your <b>iPhone on speaker next to the laptop</b>. The laptop records <b>both sides</b>, then the coach grades your side.</p>
       <div class="field" id="rc-mystate-row" hidden><label for="rc-mystate">Your state</label><select id="rc-mystate"></select></div>
       <fieldset class="rc-kind" id="rc-kind"><legend>Who are you calling?</legend>
-        <label><input type="radio" name="rc-kind" value="new"><span><b>New prospect, first call</b><small>Graded as a cold call</small></span></label>
-        <label><input type="radio" name="rc-kind" value="followup"><span><b>Follow-up with a prospect</b><small>He already knows you: no cold-call opener expected</small></span></label>
-        <label><input type="radio" name="rc-kind" value="customer"><span><b>Existing customer</b><small>Graded as an upgrade or renew call</small></span></label>
-        <label><input type="radio" name="rc-kind" value="partner"><span><b>Dealer or partner</b><small>Graded as a working call with a partner</small></span></label></fieldset>
-      <div class="field"><label for="rc-team">Anyone else from My Yield on the call? <small style="font-weight:400">(optional)</small></label><input id="rc-team" maxlength="60" autocomplete="off" placeholder="Their name, so they aren't graded as you"></div>
+        <label><input type="radio" name="rc-kind" value="new"><span><b>New prospect</b><small>Graded as a cold call</small></span></label>
+        <label><input type="radio" name="rc-kind" value="customer"><span><b>Existing customer</b><small>Graded as an upgrade or renew call</small></span></label></fieldset>
       <div class="field"><label for="rc-grower">Grower's name</label><input id="rc-grower" maxlength="80" autocomplete="off" placeholder="First and last name"></div>
       <div class="field"><label for="rc-state">Grower's state</label><select id="rc-state"></select></div>
       <div class="rc-disc" id="rc-disc" hidden><small>Call him first. Nothing is recorded yet. Ask:</small><b id="rc-line"></b><span class="sub">If he says no, don't record. Just make the call.</span>
         <label class="rc-check"><input type="checkbox" id="rc-ok"><span>I asked and he said yes.</span></label></div>
-      <label class="rc-check"><input type="checkbox" id="rc-late"><span>The call already started before I hit record.</span></label>
       <div class="err" id="rc-err"></div>
       <button class="btn btn-live" id="rc-start" type="button" data-ops="Real call: Start">Start recording this call</button>
     </div>
@@ -1129,7 +1171,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <div style="font-weight:800;margin-top:14px">What the playbook says</div><ul class="list" id="res-lines"></ul>
     </div>
     <div class="card" id="res-scene-card" hidden></div>
-    <div class="card"><div style="font-weight:800;font-size:18px">Transcript</div><div class="log" id="res-log"></div></div>
+    <div class="card" id="res-tx-card"><div style="font-weight:800;font-size:18px">Transcript</div><div class="log" id="res-log"></div></div>
     <p style="text-align:center;margin:4px 0 18px"><button class="link" id="res-report" type="button">Something not right? Report a problem</button></p>
   </div>
   <div class="dock"><div class="wrap" style="display:flex;gap:10px">
@@ -1258,9 +1300,22 @@ const state = { token: store.get("sc_token"), name: store.get("sc_name"), farmer
 function show(id){
   for (const s of ["s-signin","s-launch","s-guide","s-home","s-lesson","s-done","s-review","s-brief","s-call","s-results","s-realcall","s-mycalls"]) $(s).hidden = s !== id;
   document.documentElement.classList.toggle("incall", id === "s-call");
+  dockLog(id === "s-call");
   try { opsView(id === "s-home" ? state.tab || "learn" : id); if (id === "s-home") opsVisit(); } catch {}
   toTop();
 }
+// Desktop (1000px+): the call transcript stays open beside the call instead of in a pop-up sheet.
+const CALL_DESK = window.matchMedia ? window.matchMedia("(min-width:1000px)") : { matches: false };
+let logWatch = null;
+function dockLog(on){
+  const sh = $("log-sheet"); if (!sh) return;
+  const dock = on && CALL_DESK.matches, was = sh.classList.contains("docked");
+  sh.classList.toggle("docked", dock);
+  if (dock) { sh.hidden = false; sh.setAttribute("role", "complementary"); sh.setAttribute("aria-label", "Call transcript");
+    if (!logWatch && window.MutationObserver) { logWatch = new MutationObserver(() => { if (sh.classList.contains("docked")) { const l = $("log").lastElementChild; l && l.scrollIntoView({ block: "end" }); } }); logWatch.observe($("log"), { childList: true }); } }
+  else if (was) { sh.hidden = true; sh.removeAttribute("role"); sh.removeAttribute("aria-label"); }
+}
+if (CALL_DESK.addEventListener) CALL_DESK.addEventListener("change", () => { if (!$("s-call").hidden) dockLog(true); });
 // Back to the top of the page. iPhone Safari sometimes ignores one scrollTo right after the page gets shorter, so ask again next frame.
 function toTop(){
   const go = () => { window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; };
@@ -1273,7 +1328,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v300832e8ea"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v419dff15e7"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -1843,7 +1898,7 @@ function renderToday(){
       ${quest(q.lessons > 0, "lesson")}${quest(q.calls > 0, "call")}</div></div>`;
 }
 const BOARD_UNLOCK = 3;
-const DESK = () => matchMedia("(min-width:1080px)").matches;
+const DESK = () => matchMedia("(min-width:1280px)").matches; // the right column shows from 1280px (Dec 7 2026)
 // On desktop the Today card lives in the right column (on every tab); on phones it sits at the top of Learn.
 function placeToday(){
   const t = $("today"), desk = DESK();
@@ -1851,7 +1906,7 @@ function placeToday(){
   if (!desk && t.parentNode !== $("tab-learn")) $("tab-learn").insertBefore(t, $("learn"));
   t.hidden = !desk && state.learnView === "unit";
 }
-matchMedia("(min-width:1080px)").addEventListener("change", placeToday);
+matchMedia("(min-width:1280px)").addEventListener("change", placeToday);
 // Right column: this week's top five (or how far until the board unlocks).
 // Desktop sidebar: every unit with its progress, one click to jump in.
 function renderSideUnits(){
@@ -2111,7 +2166,7 @@ function renderPractice({ farmers, toughness, plays }){
   }
   if (track && mineP.length < (state.plays || []).length){
     const t = document.createElement("button"); t.type = "button"; t.className = "linkbtn"; t.style.marginTop = "2px";
-    t.textContent = state.allPlays ? `Only my path's calls (${trackName(track)})` : "Show calls from other paths";
+    t.textContent = state.allPlays ? `Only my path's calls (${trackName(track)})` : mineP.length ? "Show calls from other paths" : "Practice calls are for the sales team. Show them anyway";
     t.onclick = () => { state.allPlays = !state.allPlays; renderPractice({ farmers, toughness, plays: state.plays }); };
     $("plays").appendChild(t);
   }
@@ -2225,7 +2280,7 @@ function renderMe(){
   badgeTiles($("me-badges"), s.badges);
   const tb = $("me-track");
   if (tb && state.path){ const t = state.path.track;
-    tb.innerHTML = trackPicker(t ? `Your path: ${trackName(t)}${state.path.trackSource === "roster" ? " (from the team roster)" : ""}` : "Pick your path", true);
+    tb.innerHTML = trackPicker(t ? `Your path: ${trackName(t)}${state.path.trackSource === "roster" ? " (from the team roster)" : state.path.trackSource === "auto" ? " (set for you)" : ""}` : "Pick your path", true);
     wireTrackPicker(tb); }
   probeMyCalls();
   loadHistory();
@@ -2236,12 +2291,40 @@ function renderMe(){
 // "Build this week's overview". Shown only when the server says this person is in the pilot.
 const mc = { view: "day", busy: false };
 async function probeMyCalls(){
-  if (mc.allowed === undefined){ try { const r = await api("/api/mycalls-cfg"); mc.allowed = !!r.allowed; mc.viewAs = r.viewAs; } catch { mc.allowed = false; } }
+  if (mc.allowed === undefined){ try { const r = await api("/api/mycalls-cfg"); mc.allowed = !!r.allowed; mc.viewAs = r.viewAs; mc.newCount = r.newCount || 0; mc.ag = r.autograde || null; } catch { mc.allowed = false; } }
   if ($("me-mycalls")) $("me-mycalls").hidden = !mc.allowed;
   if (mc.allowed) $("mc-open").querySelector(".rico").innerHTML = icon("phone");
+  mcDot();
+}
+// A red dot on My calls while a graded call hasn't been opened (Dec 8 2026).
+function mcDot(){
+  const b = $("mc-open"); if (!b) return; const d = b.querySelector(".mc-dot");
+  if (mc.newCount && !d) b.insertAdjacentHTML("beforeend", `<span class="mc-dot" aria-label="${mc.newCount} new graded call${mc.newCount > 1 ? "s" : ""}"></span>`);
+  if (!mc.newCount && d) d.parentNode.removeChild(d);
 }
 $("mc-open").onclick = () => { show("s-mycalls"); mc.view = "day"; mcSetup(); mcLoad(); };
 $("mc-x").onclick = () => { if (mc.busy) return toast("Grading is still running. Wait for it to finish."); setTab("me"); loadHome(); };
+// Owner only (test link): the auto-grade timer's status and switch.
+function mcAgBox(){
+  const a = mc.ag; if (!a) return "";
+  const t = a.today || {}, cap = t.capAt ? `<p><b>Today\u2019s $${a.capUsd} limit was reached at ${esc(new Date(t.capAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }))}.</b> The rest wait for tomorrow.</p>` : "";
+  return `<div class="mc-ag${t.capAt ? " warn" : ""}" id="mc-ag"><div class="top" style="display:flex;justify-content:space-between;gap:10px;font-weight:700"><span>Auto-grade (Bryant only): ${a.on && a.timer > 0 ? "on, every 15 min" : a.timer < 0 ? "needs Google permission" : "off"}</span>
+    <button class="btn btn-ghost" id="mc-ag-btn" type="button" data-ops="My calls: Auto-grade switch">${a.on ? "Turn off" : "Turn on"}</button></div>${cap}
+    <p class="sub">Today: ${t.graded || 0} graded, ${t.skipped || 0} not gradable, ${t.failed || 0} errors, about $${(t.usd || 0).toFixed(2)} of $${a.capUsd}.${a.lastRun ? ` Last run ${esc(when(a.lastRun))}${a.lastNote ? ": " + esc(a.lastNote) : ""}.` : ""}</p></div>`;
+}
+function mcAgWire(){
+  if (!$("mc-ag-btn")) return;
+  $("mc-ag-btn").onclick = async () => { const b = $("mc-ag-btn"); b.disabled = true; try { mc.ag = await api("/api/autograde", { on: !mc.ag.on }); } catch (e) { toast(e.message); } $("mc-ag").outerHTML = mcAgBox(); mcAgWire(); };
+}
+// Open one graded HubSpot call on the review screen.
+async function mcOpenCall(c){
+  const v = c.review; if (!v || v.not_graded) return;
+  state.farmerName = c.contact || c.company || "Unknown contact"; state.callPlayName = "HubSpot call";
+  renderResults({ overall: v.score, at: c.at, real: true, transcript: [], grade: { areas: v.areas || [], red_flags: (v.flags || []).map((f) => ({ label: f })), did_well: v.did_well || [], missed: [], playbook_lines: [], fix_first: v.fix_first, better_line: v.better_line,
+    spoken_summary: [v.summary, v.kind === "customer" ? "Graded as an existing customer call." : v.kind === "followup" ? "Graded as a follow-up." : v.kind === "dealer" ? "" : "Graded as a first call."].filter(Boolean).join(" "), talk_share: typeof v.talk_share === "number" ? v.talk_share : undefined } }, true);
+  state.mcReview = true;
+  if (v.new){ v.new = false; try { const r = await api("/api/mycalls-seen", { id: c.id }); mc.newCount = r.newCount || 0; mcDot(); } catch {} }
+}
 $("mc-day-btn").onclick = () => { mc.view = "day"; mcSetup(); mcLoad(); };
 $("mc-week-btn").onclick = () => { mc.view = "week"; mcSetup(); mcLoad(); };
 $("mc-date").onchange = () => mcLoad();
@@ -2267,17 +2350,20 @@ async function mcLoad(){
   try {
     if (mc.view === "day"){
       const r = await api("/api/mycalls", { day: date, as }); mc.day = r; if (!date) $("mc-date").value = r.day;
-      const cards = r.calls.filter((c) => c.review || c.gradable).map((c) => { const v = c.review;
-        return `<div class="mc-call"><div class="top"><span>${esc(c.contact || c.company || "Unknown contact")}${c.company && c.contact ? ` <span class="sub">· ${esc(c.company)}</span>` : ""}</span><span>${v ? v.score + "/100" : `<span class="mc-tag">not graded</span>`}</span></div>
+      const shown = r.calls.filter((c) => c.review || c.gradable);
+      const cards = shown.map((c, i) => { const v = c.review, open = v && !v.not_graded;
+        return `<div class="mc-call${open ? " mc-open" : ""}" data-i="${i}"${open ? ` role="button" tabindex="0" aria-label="Open the review of the call with ${esc(c.contact || c.company || "unknown contact")}"` : ""}><div class="top"><span>${esc(c.contact || c.company || "Unknown contact")}${c.company && c.contact ? ` <span class="sub">· ${esc(c.company)}</span>` : ""}${v && v.new ? `<span class="mc-dot" aria-label="new"></span>` : ""}</span><span>${open ? v.score + "/100" : `<span class="mc-tag">not graded</span>`}</span></div>
           <p>${esc(c.time)} · ${mcMin(c.sec)} · ${esc(c.logged || "no outcome logged")}${v ? " · " + esc(v.outcome) : ""}</p>
-          ${v ? `<p>${esc(v.summary)}</p><p><b>Next time:</b> ${esc(v.coaching_line)}</p>${(v.did_well || []).length ? `<p><b>Worked:</b> ${v.did_well.map(esc).join("; ")}</p>` : ""}<p><b>Fix first:</b> ${esc(v.fix_first)}</p>` : ""}</div>`; }).join("");
+          ${v && v.not_graded ? `<p class="sub">${esc(v.not_graded)}</p>` : v ? `<p>${esc(v.summary)}</p><p><b>Next time:</b> ${esc(v.coaching_line)}</p>${(v.did_well || []).length ? `<p><b>Worked:</b> ${v.did_well.map(esc).join("; ")}</p>` : ""}<p><b>Fix first:</b> ${esc(v.fix_first)}</p>` : ""}</div>`; }).join("");
       const others = r.calls.length - r.calls.filter((c) => c.review || c.gradable).length;
-      box.innerHTML = `${mcStats(r.stats)}
+      box.innerHTML = `${mcAgBox()}${mcStats(r.stats)}
         ${r.toGrade ? `<button class="btn btn-primary" id="mc-grade" type="button" data-ops="My calls: Grade this day">Grade this day (${r.toGrade} call${r.toGrade > 1 ? "s" : ""} of 30 s or more)</button><p class="sub" id="mc-prog"></p>` : ""}
-        <h3 class="section" style="margin-top:18px">Calls of 30 seconds or more</h3><div class="card" style="padding:4px 14px">${cards || `<div class="empty">None this day.</div>`}</div>
+        <h3 class="section" style="margin-top:18px">Calls of 30 seconds or more</h3><div class="card mc-list" style="padding:4px 14px">${cards || `<div class="empty">None this day.</div>`}</div>
         ${others ? `<p class="sub">${others} shorter or unrecorded call${others > 1 ? "s" : ""} count in the numbers above but aren't graded.</p>` : ""}
         ${mcChecks(r.checks)}${r.tasksReadable ? "" : `<p class="sub">Tasks couldn't be read, so the callback check is off.</p>`}`;
       if ($("mc-grade")) $("mc-grade").onclick = () => mcGradeDay(r, as);
+      mcAgWire();
+      for (const el of box.querySelectorAll(".mc-open")){ const c = shown[Number(el.dataset.i)]; el.onclick = () => mcOpenCall(c); el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); mcOpenCall(c); } }; }
     } else {
       const r = await api("/api/mycalls-week", { weekOf: date, as }); mcWeek(r, as);
     }
@@ -2777,6 +2863,10 @@ function mockCard(m){
   let inner = "";
   if (m.kind === "text") {
     inner = `<div class="mk-head"><b>${esc(m.fromName || "Unknown")}</b><small>${esc(m.number || "")}</small></div><div class="mk-bubble">${esc(m.body || "")}</div>`;
+  } else if (m.kind === "call") { // an incoming call screen (Nov 23 2026: spoofed caller ID lessons)
+    inner = `<div class="mk-call"><small>Incoming call</small><div class="mk-callav" aria-hidden="true">${esc(((m.name || "?").replace(/^Maybe:\s*/, "").match(/[A-Za-z]/) || ["?"])[0].toUpperCase())}</div><b>${esc(m.name || "Unknown")}</b><div>${esc(m.number || "")}</div>${m.where ? `<small>${esc(m.where)}</small>` : ""}<div class="mk-callbtns"><span class="mk-dec">Decline</span><span class="mk-acc">Accept</span></div></div>`;
+  } else if (m.kind === "prompt") { // a sign-in approval prompt on the phone (MFA fatigue lessons)
+    inner = `<div class="mk-prompt"><small>${esc(m.app || "")}</small><b>${esc(m.title || "")}</b>${lines(m.lines)}<div class="mk-pbtns">${(m.buttons || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>`;
   } else if (m.kind === "page") {
     inner = `<div class="mk-url"><span aria-hidden="true">🔒</span>${esc(m.url || "")}</div><div class="mk-page"><b>${esc(m.title || "")}</b>${lines(m.lines)}${(m.fields || []).map((f) => `<div class="mk-field">${esc(f)}</div>`).join("")}${m.button ? `<div class="mk-btn">${esc(m.button)}</div>` : ""}</div>`;
   } else {
@@ -3138,7 +3228,7 @@ $("coach-btn").onclick = () => {
 };
 $("cc-btn").onclick = () => { $("log-sheet").hidden = false; const l = $("log"); l.lastElementChild && l.lastElementChild.scrollIntoView({ block:"end" }); };
 $("log-x").onclick = () => $("log-sheet").hidden = true;
-$("log-sheet").onclick = (e) => { if (e.target.id === "log-sheet") $("log-sheet").hidden = true; };
+$("log-sheet").onclick = (e) => { if (e.target.id === "log-sheet" && !$("log-sheet").classList.contains("docked")) $("log-sheet").hidden = true; };
 
 function tick(){ const s = Math.floor((Date.now() - state.callT0) / 1000); $("call-timer").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 async function startCall(){
@@ -3544,7 +3634,7 @@ $("pending-grade").onclick = async () => {
 $("home-retry").onclick = () => loadHome();
 
 function renderResults({ overall, grade, game, transcript, scene, at, checkpoint, points, real }, review){
-  state.reviewing = !!review; state.realReview = !!real;
+  state.reviewing = !!review; state.realReview = !!real; state.mcReview = false;
   // A real call's review never looks like a practice score card (Bryant, Nov 30 2026).
   $("res-band").hidden = $("res-title").hidden = !real; $("res-scorebox").hidden = !!real;
   $("res-fix-h").textContent = real ? "Work on this first" : "Fix this first"; $("res-better-h").textContent = real ? "Another way to say it" : "Try it like this";
@@ -3587,7 +3677,7 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   say(`You scored ${overall}.${game && game.counted && game.points ? ` Plus ${game.points} points.` : ""} ${grade.spoken_summary}`, "coach");
 }
 $("again-btn").onclick = () => { if (state.realReview) return; stopSpeaking(); startCall(); };
-$("res-done").onclick = () => { if (state.realReview){ stopSpeaking(); return openRealCalls(); } if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
+$("res-done").onclick = () => { if (state.mcReview){ state.mcReview = false; stopSpeaking(); show("s-mycalls"); return mcLoad(); } if (state.realReview){ stopSpeaking(); return openRealCalls(); } if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
 
 // ---------------- Record a real call (Nov 25 2026) ----------------
 // Its own nav item, kept apart from Practice (Bryant, Nov 30 2026). The laptop records both sides of a real cold call, uploads it in 10-second pieces as it
@@ -3611,7 +3701,6 @@ function openRealCalls(){
     if (c.guide){ const N = new Set(c.guide.askDisputed); $("rc-g-ask").textContent = c.guide.ask.map((s) => s + (N.has(s) ? "*" : "")).join(", "); $("rc-g-dis").textContent = N.size ? "* Unsettled or disputed. Treated as ask first." : ""; $("rc-g-one").textContent = c.guide.one.join(", "); }
     $("rc-mystate-row").hidden = false; $("rc-mystate").value = c.repState || ""; // always shown: it decides the consent rule, so it must be easy to correct
     for (const x of document.querySelectorAll("input[name=rc-kind]")) x.checked = false;
-    $("rc-late").checked = false; $("rc-team").value = "";
     $("rc-grower").value = ""; $("rc-ok").checked = false; rcRefresh();
   }
   loadRealCallList();
@@ -3648,7 +3737,7 @@ async function rcBegin(){
   const c = rc.cfg; $("rc-err").textContent = "";
   try {
     const kind = (document.querySelector("input[name=rc-kind]:checked") || {}).value || "";
-    if (!kind) throw new Error("Pick who you\u2019re calling.");
+    if (!kind) throw new Error("Pick who you\u2019re calling: a new prospect or an existing customer.");
     if (!$("rc-mystate").value) throw new Error("Pick your own state first.");
     if ($("rc-mystate").value !== c.repState) rc.cfg = { ...c, ...(await api("/api/realcall", { repState: $("rc-mystate").value })) };
     if (!$("rc-grower").value.trim()) throw new Error("Type the grower's name first.");
@@ -3656,8 +3745,8 @@ async function rcBegin(){
     if (GAS || MIC_BLOCKED) throw new Error("This tab can't use the microphone. Go back to the first screen and tap the button that opens the Sales Coach in its own tab, then record there. Keep this tab open.");
     if (!window.MediaRecorder) throw new Error("This browser can't record. Use Chrome or Safari on your laptop.");
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); // both voices: the grower's comes out of the phone's speaker
-    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, kind, late: $("rc-late").checked, teammate: $("rc-team").value.trim(), consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
-    rc.id = r.id; rc.warned = false; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
+    const r = await api("/api/realcall-start", { grower: $("rc-grower").value.trim(), state: $("rc-state").value, kind, consent: rcNeed() ? $("rc-ok").checked : undefined, consentAt: rcNeed() ? rc.tickAt : undefined });
+    rc.id = r.id; rc.need = !!r.disclosure; rc.secs = 0; rc.seq = 0; rc.queue = []; rc.failed = ""; rc.stream = st; rc.mime = rcPickMime();
     rc.rec = new MediaRecorder(st, rc.mime ? { mimeType: rc.mime, audioBitsPerSecond: 32000 } : undefined);
     rc.rec.ondataavailable = (e) => { if (e.data && e.data.size && rc.id){ rc.queue.push({ blob: e.data, seq: rc.seq++ }); rcPump(); } };
     rc.rec.start(10000);
@@ -3669,7 +3758,6 @@ async function rcBegin(){
       if (rc.an){ rc.an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $("rc-level").style.width = Math.min(100, m * 1.6) + "%"; }
       if (rc.failed) $("rc-status").textContent = "Upload trouble (" + rc.failed + "). It will try again when you stop.";
       const max = (rc.cfg && rc.cfg.maxSec) || 3600;
-      if (s >= max - 300 && !rc.warned){ rc.warned = true; toast("5 minutes left: recordings stop at " + Math.round(max / 60) + " minutes."); }
       if (s >= max){ toast("That's the " + Math.round(max / 60) + "-minute limit, so the recording stopped."); $("rc-stop").click(); }
     }, 200);
     $("rc-setup").hidden = true; $("rc-rec").hidden = false; $("rc-band").querySelector("b").textContent = "LIVE CALL: real customer · recording"; $("rc-who").textContent = "Recording · " + $("rc-grower").value.trim();
