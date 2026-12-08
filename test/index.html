@@ -1329,7 +1329,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v03c732cb3c"; // stamped by appsscript/build.mjs
+const APP_VERSION = "vc9e43c9a7e"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2347,7 +2347,7 @@ function mcStats(st){
 }
 const mcChecks = (checks) => checks.length ? `<h3 class="section" style="margin-top:18px">Logging checks</h3><div class="card"><ul class="list">${checks.map((c) => `<li>${esc(c.text)}${c.who && c.who.length ? ` <span class="sub">(${c.who.map(esc).join(", ")})</span>` : ""}</li>`).join("")}</ul></div>` : `<p class="sub">Logging looks clean.</p>`;
 async function mcLoad(){
-  if (mc.cfgP) { try { await mc.cfgP; } catch {} } mcSetup();
+  try { await probeMyCalls(); } catch {} mcSetup();
   const as = $("mc-as").value || undefined, date = $("mc-date").value || undefined, box = $("mc-body");
   box.innerHTML = `<div class="empty">Loading your HubSpot calls…</div>`;
   try {
