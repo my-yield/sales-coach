@@ -797,6 +797,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   #s-results > .wrap > *{grid-column:1;min-width:0}
   #s-results > .wrap > #res-tx-card{grid-column:2;grid-row:1 / span 12;position:sticky;top:16px;max-height:calc(100dvh - 120px);overflow-y:auto;margin-top:0}
   #s-results > .wrap > .card:first-child{margin-top:0}
+  #s-results > .wrap.no-tx{max-width:620px;display:block}
   #s-results .dock .wrap{max-width:560px}
   #s-mycalls > .wrap, #s-realcall > .wrap{max-width:960px}
 }
@@ -1328,7 +1329,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v174f9b0586"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v51381d82dd"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -3640,6 +3641,7 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   $("res-fix-h").textContent = real ? "Work on this first" : "Fix this first"; $("res-better-h").textContent = real ? "Another way to say it" : "Try it like this";
   $("res-farmer").textContent = ((game && game.checkpoint) || checkpoint ? "Checkpoint · " : "") + "Call with " + state.farmerName + (review && at ? " · " + when(at) : "") + (!review && state.callPlayName ? " · " + state.callPlayName : "");
   $("again-btn").hidden = !!review; $("res-done").textContent = review ? "Back" : "Done";
+  { const has = !!(transcript || []).length; $("res-tx-card").hidden = !has; $("res-tx-card").parentElement.classList.toggle("no-tx", !has); }
   $("res-log").innerHTML = (transcript || []).map((m) => `<div class="msg ${m.role==="rep" ? "rep" : isCoach(m.text) ? "farmer coach" : "farmer"}"><span class="who">${m.role==="rep" ? "You" : m.role==="unsure" ? "Not sure who" : isCoach(m.text) ? "Coach" : esc(state.farmerName.split(" ")[0])}</span>${esc(m.text.replace(/^Coach:\s*/i,""))}</div>`).join("");
   // Real calls: no consent heard on the recording. Shown only here; it never changes the score.
   if ($("res-consent")) $("res-consent").remove();
