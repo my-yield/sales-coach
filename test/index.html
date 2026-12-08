@@ -1329,7 +1329,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vc9e43c9a7e"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v1e6d14857d"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -3673,7 +3673,8 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
     + (typeof grade.talk_share === "number" ? (() => { const pct = Math.round(grade.talk_share * 100), ok = pct <= 45;
         return `<div class="area"><div class="top"><span>Your share of the talking</span><span>${pct}%</span></div><div class="meter"><span style="width:${pct}%;background:${ok ? "var(--ok)" : pct <= 60 ? "var(--blue)" : "var(--err)"}"></span></div><p>${ok ? "Nice: he did most of the talking." : "Aim for about 30%: ask shorter questions and let him talk."}</p></div>`; })() : "");
   $("res-fix").textContent = grade.fix_first; $("res-better").textContent = grade.better_line;
-  const li = (el, items) => el.innerHTML = (items||[]).map((t)=>`<li>${esc(t)}</li>`).join("");
+  // An empty list hides with its heading (HubSpot call reviews have no "missed" or playbook lines).
+  const li = (el, items) => { el.innerHTML = (items||[]).map((t)=>`<li>${esc(t)}</li>`).join(""); el.hidden = !el.children.length; if (el.previousElementSibling) el.previousElementSibling.hidden = el.hidden; };
   li($("res-well"), grade.did_well); li($("res-missed"), grade.missed); li($("res-lines"), grade.playbook_lines);
   show("s-results");
   if (review) return;
