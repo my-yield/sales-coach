@@ -1359,7 +1359,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vc2f2dcd312"; // stamped by appsscript/build.mjs
+const APP_VERSION = "vdcd6d2372a"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -3608,8 +3608,11 @@ async function startLive(){
 // The roles flip: Sam (Gemini live voice) is the My Yield rep, and the person on the phone plays the grower.
 // The server offers it only on the test build; there's no standard-voice fallback, and the scorecard is about Sam.
 async function probeAiRep(){
-  if (state.aiRepInfo !== undefined) { $("pr-airep").hidden = !(state.aiRepInfo && state.aiRepInfo.on); return; }
-  try { state.aiRepInfo = await api("/api/airep", {}); } catch { state.aiRepInfo = undefined; $("pr-airep").hidden = true; return; } // try again next time, not hidden for good
+  // One check at a time, and a failed check (a slow or mixed-up Google sign-in) never hides a good answer: try again next time.
+  if (!state.aiRepInfo && !state.aiRepProbing){
+    state.aiRepProbing = true;
+    try { state.aiRepInfo = await api("/api/airep", {}); } catch {} finally { state.aiRepProbing = false; }
+  }
   const on = !!(state.aiRepInfo && state.aiRepInfo.on);
   $("pr-airep").hidden = !on;
   if (on) $("pr-airep").querySelector(".rico").innerHTML = icon("phone");
@@ -3645,6 +3648,7 @@ $("pr-airep-back").onclick = () => { showPick(); window.scrollTo(0, 0); };
 $("airep-start").onclick = () => {
   $("airep-err").textContent = "";
   if (!liveAvailable()) { $("airep-err").textContent = !liveWanted() ? "Turn Live voice on (Practice, any play) to take Sam's call." : "Sam's call needs live voice, which this browser or page can't run. Use Chrome or Safari on the Sales Coach voice page."; return; }
+  if (!state.aiRepPick) { $("airep-err").textContent = "Pick who you play first."; return; }
   stopSpeaking(); state.aiRep = state.aiRepPick; startCall();
 };
 async function startAiRepCall(){
