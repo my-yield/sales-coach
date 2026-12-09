@@ -540,6 +540,10 @@ h1,h2,h3,.q,.unit h2,h3.section{color:var(--char);letter-spacing:-.02em}
 .ptile:hover{border-color:var(--char)}
 /* Practice a real visit */
 .suggest.realtile{background:var(--card);color:var(--char);border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.airow{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)} .airow:first-child{border-top:0}
+.airow .st{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;align-self:start;white-space:nowrap}
+.airow .st.pass{background:#E3F5E8;color:#14532D} .airow .st.partial{background:#FFF6CC;color:#5C4A00} .airow .st.miss{background:#FDE2E2;color:#7F1D1D} .airow .st.na{background:var(--line);color:var(--ink-2)}
+.airow b{display:block} .airow q,.airow .nt{display:block;color:var(--ink-2);font-size:14px;margin-top:2px}
 .suggest.realtile small{color:var(--blue)} .suggest.realtile .go{color:var(--blue)}
 .realtile .rico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue-50);color:var(--blue)}
 .realtile .rico .micon{width:24px;height:24px}
@@ -911,6 +915,7 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <div id="pr-pick">
         <button class="suggest" id="pr-suggest" type="button" hidden></button>
         <button class="suggest realtile" id="pr-real" type="button" hidden><span class="sport rico" aria-hidden="true"></span><span><small>Practice a real visit</small><b>One of your own accounts</b></span><span class="go">Pick ›</span></button>
+        <button class="suggest realtile" id="pr-airep" type="button" hidden data-ops="Practice: AI rep calls you"><span class="sport rico" aria-hidden="true"></span><span><small>[Test] - Flip the roles</small><b>AI rep calls you</b></span><span class="go">Pick ›</span></button>
         <div class="realbar" id="pr-realbar" hidden></div>
         <div class="playtiles" id="plays"></div>
       </div>
@@ -920,6 +925,17 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
         <p class="sub" style="margin:0 0 10px">The card uses what HubSpot and NetSuite know about them. His personality and worries are still made up.</p>
         <input id="pr-real-q" type="search" placeholder="Search your accounts" autocomplete="off">
         <div class="reallist" id="pr-real-list"></div>
+      </div>
+      <div class="card matchup" id="pr-airepick" hidden>
+        <button class="linkbtn" id="pr-airep-back" type="button">‹ All plays</button>
+        <div class="mtitle"><small>[Test] - AI rep calls you</small>Sam, the AI rep, calls you</div>
+        <p class="sub" style="margin:0 0 10px">You play the customer. Sam runs the call. Talk like a real grower would: push back, ask about price, go off script. After the call you score Sam, not yourself.</p>
+        <div style="font-weight:800;margin-top:4px">Who do you play?</div>
+        <div class="seg" id="airep-personas" role="radiogroup" aria-label="Who do you play?" style="margin-top:8px"></div>
+        <div class="fcard" id="airep-card" style="margin-top:12px"></div>
+        <p class="sub" style="margin:10px 0 0">Nothing is ordered or sent. Sam says it will text you to confirm, but no text goes out. The scorecard isn't saved.</p>
+        <div class="err" id="airep-err" style="margin-top:12px"></div>
+        <button class="btn btn-primary" id="airep-start" data-ops="Practice: AI rep start">Take Sam's call</button>
       </div>
       <div class="card matchup" id="pr-match" hidden>
         <button class="linkbtn" id="pr-back" type="button">‹ All plays</button>
@@ -1150,6 +1166,18 @@ main.home{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<!-- [Test] AI REP SCORECARD: how Sam (the AI rep) did. Not saved. -->
+<section class="screen" id="s-airep" hidden>
+  <div class="wrap lessontop"><button class="x" id="airep-x" aria-label="Back"><svg class="i"><use href="#i-x"/></svg></button><div style="font-weight:800">[Test] - How did Sam do?</div></div>
+  <div class="wrap" style="padding-bottom:140px">
+    <div class="card"><div class="kicker" id="airep-res-who">AI rep call</div><p id="airep-sum" style="margin:6px 0 0;color:var(--ink-2)"></p></div>
+    <div class="card"><div style="font-weight:800;margin-bottom:8px">Sam's call</div><div id="airep-items"></div></div>
+    <div class="card"><div style="font-weight:800;margin-bottom:8px">Lines Sam must never cross</div><div id="airep-rules"></div></div>
+    <div class="card"><div style="font-weight:800;margin-bottom:8px">Transcript</div><div class="log" id="airep-log"></div></div>
+  </div>
+  <div class="dock"><div class="wrap" style="display:flex;gap:10px"><button class="btn btn-ghost" id="airep-done" type="button">Done</button><button class="btn btn-primary" id="airep-again" type="button">Take another call</button></div></div>
+</section>
+
 <section class="screen" id="s-results" hidden>
   <div class="liveband review" id="res-band" role="note" hidden><b>Real call review</b></div>
   <div class="wrap" style="padding:20px 16px 140px">
@@ -1299,7 +1327,7 @@ const state = { token: store.get("sc_token"), name: store.get("sc_name"), farmer
   me:null, board:null, boardTab:"week", boardKind:"points", high:{}, hsPlay:null, hsTough:null, path:null, tab:"learn" };
 
 function show(id){
-  for (const s of ["s-signin","s-launch","s-guide","s-home","s-lesson","s-done","s-review","s-brief","s-call","s-results","s-realcall","s-mycalls"]) $(s).hidden = s !== id;
+  for (const s of ["s-signin","s-launch","s-guide","s-home","s-lesson","s-done","s-review","s-brief","s-call","s-results","s-realcall","s-mycalls","s-airep"]) $(s).hidden = s !== id;
   document.documentElement.classList.toggle("incall", id === "s-call");
   dockLog(id === "s-call");
   try { opsView(id === "s-home" ? state.tab || "learn" : id); if (id === "s-home") opsVisit(); } catch {}
@@ -1329,7 +1357,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "v1e6d14857d"; // stamped by appsscript/build.mjs
+const APP_VERSION = "v254ff0c2f8"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -2181,8 +2209,8 @@ function renderPractice({ farmers, toughness, plays }){
     $("pr-suggest").innerHTML = `<span class="sport">${face(f, 44)}</span><span><small>Suggested next call</small><b>${esc(pick.p.short)} · ${esc(f.label)}</b></span><span class="go">Start ›</span>`;
     $("pr-suggest").onclick = () => { state.visit = null; state.callPlay = pick.p.id; state.farmerId = f.id; state.toughness = "typical"; state.checkpoint = false; openMatchup(); getBriefing(); };
   } else $("pr-suggest").hidden = true;
-  probeRealVisits();
-  if (state.prView === "match") openMatchup(); else showPick();
+  probeRealVisits(); probeAiRep();
+  if (state.prView === "match") openMatchup(); else if (state.prView === "airep") openAiRepPick(); else showPick();
   const s = state.me, pct = Math.min(1, s.weekCalls / s.weeklyGoal);
   $("goal-ring").setAttribute("stroke-dasharray", `${pct*94.2} 100`);
   $("goal-n").textContent = `${Math.min(s.weekCalls, s.weeklyGoal)}/${s.weeklyGoal}`;
@@ -3032,7 +3060,7 @@ async function getBriefing(){
   } catch (e) { $("setup-err").textContent = e.message; }
 }
 $("setup-btn").onclick = () => { state.checkpoint = false; getBriefing(); };
-function showPick(){ state.prView = "pick"; $("pr-head").hidden = false; $("pr-pick").hidden = false; $("pr-goal").hidden = false; $("pr-match").hidden = true; $("pr-realpick").hidden = true; renderRealBar(); }
+function showPick(){ state.prView = "pick"; $("pr-head").hidden = false; $("pr-pick").hidden = false; $("pr-goal").hidden = false; $("pr-match").hidden = true; $("pr-realpick").hidden = true; $("pr-airepick").hidden = true; renderRealBar(); }
 // ---- Practice a real visit: pick one of your own accounts, then a play; the card comes from HubSpot and NetSuite ----
 let realAccounts = null, realSeq = 0;
 function renderRealBar(){
@@ -3109,7 +3137,7 @@ function openMatchup(){
 }
 
 $("brief-x").onclick = $("brief-cancel").onclick = () => { stopSpeaking(); loadHome(); };
-$("call-btn").onclick = () => { stopSpeaking(); startCall(); };
+$("call-btn").onclick = () => { stopSpeaking(); state.aiRep = null; startCall(); };
 
 const isCoach = (t) => /^Coach:/i.test(t);
 function addMsg(role, text){
@@ -3236,6 +3264,7 @@ $("log-sheet").onclick = (e) => { if (e.target.id === "log-sheet" && !$("log-she
 function tick(){ const s = Math.floor((Date.now() - state.callT0) / 1000); $("call-timer").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
 async function startCall(){
   if (realCallOpen()) return; // the AI farmer never starts from a real-call screen
+  if (state.aiRep) return startAiRepCall();
   state.saveId = null; state.transcript = []; state.ended = false; state.busy = false; state.muted = false; state.typing = false; state.retry = false;
   state.startedAt = new Date().toISOString();
   $("log").innerHTML = ""; $("typerow").hidden = true; $("kb-btn").setAttribute("aria-pressed","false");
@@ -3389,6 +3418,7 @@ function stopLive(){
 function liveFallback(why){
   if (state.ended) return;
   liveLog("dropped: " + why);
+  if (state.aiRep){ toast("Live voice dropped, so the call ended. Here's how Sam did up to then."); return aiRepEnd(); }
   state.voice = "live-to-standard"; state.dropReason = String(why).slice(0, 120); state.stalledAt = Date.now();
   try { liveCloseTurn("farmer"); liveCloseTurn("rep"); } catch {}
   stopLive();
@@ -3482,7 +3512,7 @@ function liveConnect(pass, reconnect){
   });
 }
 // The call so far, for a reconnect without a resume handle.
-function liveContext(){ return state.transcript.filter((m) => m.text && m.text.trim()).slice(-24).map((m) => (m.role === "rep" ? "Rep: " : "You: ") + m.text.trim()).join("\n").slice(-7000); }
+function liveContext(){ return state.transcript.filter((m) => m.text && m.text.trim()).slice(-24).map((m) => (m.role === "rep" ? (state.aiRep ? "Grower: " : "Rep: ") : "You: ") + m.text.trim()).join("\n").slice(-7000); }
 // The line dropped mid-call (Gemini closed it, signal, its time limit): reconnect in the same voice and carry on.
 // Two tries; only then fall back to standard voice.
 async function liveReconnect(why){
@@ -3498,7 +3528,7 @@ async function liveReconnect(why){
   for (let t = 1; t <= 2 && !state.ended && live.drops <= 6; t++){
     try {
       const handle = live.handle;
-      const pass = await api("/api/live", { rollToken: state.rollToken, resumeHandle: handle || undefined, context: handle ? undefined : liveContext() });
+      const pass = await api("/api/live", { ...(state.aiRep ? { aiRep: state.aiRep } : { rollToken: state.rollToken }), resumeHandle: handle || undefined, context: handle ? undefined : liveContext() });
       if (state.ended) break;
       await liveConnect(pass, true);
       live.reconnecting = false; state.voice = "live-reconnected"; state.reconnects = (state.reconnects || 0) + 1;
@@ -3525,7 +3555,7 @@ async function startLive(){
   const micP = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, voiceIsolation: true } });
   micP.then((s) => { live.pendingStream = s; }, () => {}); // so a failed start can still release the mic
   setStatus("Connecting…");
-  const [pass, stream] = await Promise.all([step("pass", api("/api/live", { rollToken: state.rollToken })), step("mic", micP)]);
+  const [pass, stream] = await Promise.all([step("pass", api("/api/live", state.aiRep ? { aiRep: state.aiRep } : { rollToken: state.rollToken })), step("mic", micP)]);
   if (state.ended) { stream.getTracks().forEach((t) => t.stop()); return; }
   live.stream = stream; live.pendingStream = null; liveWatchTrack(stream);
   if (live.ctx.state !== "running") await step("audio", live.ctx.resume());
@@ -3569,8 +3599,93 @@ async function startLive(){
       liveReconnect("froze (no reply)");
     }
   }, 150);
-  phase("you"); $("done-talk").hidden = true; setStatus("Connected. He's picking up…", "you");
+  phase("you"); $("done-talk").hidden = true; setStatus(state.aiRep ? "Connected. Sam's on the line…" : "Connected. He's picking up…", "you");
 }
+
+// ---------------- [Test] AI rep calls you (test link only; Bryant, Dec 9 2026) ----------------
+// The roles flip: Sam (Gemini live voice) is the My Yield rep, and the person on the phone plays the grower.
+// The server offers it only on the test build; there's no standard-voice fallback, and the scorecard is about Sam.
+async function probeAiRep(){
+  if (state.aiRepInfo !== undefined) { $("pr-airep").hidden = !(state.aiRepInfo && state.aiRepInfo.on); return; }
+  try { state.aiRepInfo = await api("/api/airep", {}); } catch { state.aiRepInfo = null; }
+  const on = !!(state.aiRepInfo && state.aiRepInfo.on);
+  $("pr-airep").hidden = !on;
+  if (on) $("pr-airep").querySelector(".rico").innerHTML = icon("phone");
+}
+function openAiRepPick(){
+  const info = state.aiRepInfo; if (!info || !info.on) return showPick();
+  state.prView = "airep"; $("pr-head").hidden = true; $("pr-pick").hidden = true; $("pr-goal").hidden = true; $("pr-match").hidden = true; $("pr-realpick").hidden = true; $("pr-airepick").hidden = false;
+  $("airep-err").textContent = "";
+  const ps = info.personas || [];
+  if (!ps.some((p) => p.id === state.aiRepPick && !p.coming)) state.aiRepPick = (ps.find((p) => !p.coming) || {}).id;
+  const seg = $("airep-personas"); seg.innerHTML = "";
+  for (const p of ps){
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio");
+    b.textContent = p.label + (p.coming ? " · Coming" : ""); b.disabled = !!p.coming;
+    b.setAttribute("aria-checked", String(p.id === state.aiRepPick)); b.setAttribute("aria-pressed", String(p.id === state.aiRepPick));
+    b.onclick = () => { if (p.coming) return; state.aiRepPick = p.id; openAiRepPick(); };
+    seg.appendChild(b);
+  }
+  const c = (ps.find((p) => p.id === state.aiRepPick) || {}).card || {};
+  $("airep-card").innerHTML = `<span class="ftext" style="display:block"><b style="display:block">You are: ${esc(c.name || "")}</b><span style="display:block">${esc([c.place, c.acres, c.crops].filter(Boolean).join(" · "))}</span><span style="display:block;margin-top:4px">Last season: ${esc(c.lastSeason || "")}</span><span style="display:block;margin-top:4px">Sam is calling to line up your 2027 seed treatment.</span></span>`;
+  window.scrollTo(0, 0);
+}
+$("pr-airep").onclick = () => openAiRepPick();
+$("pr-airep-back").onclick = () => { showPick(); window.scrollTo(0, 0); };
+$("airep-start").onclick = () => {
+  $("airep-err").textContent = "";
+  if (!liveAvailable()) { $("airep-err").textContent = !liveWanted() ? "Turn Live voice on (Practice, any play) to take Sam's call." : "Sam's call needs live voice, which this browser or page can't run. Use Chrome or Safari on the Sales Coach voice page."; return; }
+  stopSpeaking(); state.aiRep = state.aiRepPick; startCall();
+};
+async function startAiRepCall(){
+  state.saveId = null; state.transcript = []; state.ended = false; state.busy = false; state.muted = false; state.typing = false; state.retry = false;
+  state.startedAt = new Date().toISOString(); state.rollToken = null; state.checkpoint = false;
+  state.farmerName = "Sam from My Yield"; state.scene = null;
+  $("log").innerHTML = ""; $("typerow").hidden = true; $("kb-btn").setAttribute("aria-pressed","false");
+  $("mute-btn").setAttribute("aria-pressed","false"); $("mute-btn").innerHTML = icon("mic"); $("mute-lbl").textContent = "Mute";
+  $("call-name").textContent = state.farmerName; $("call-av").innerHTML = Art.farmer("Sam", 150);
+  $("call-meta").textContent = "Calling you about your 2027 seed treatment";
+  $("call-sub").textContent = "[Test] - AI rep call";
+  $("coach-btn").closest(".ctl").hidden = true; // nobody to coach: you're the grower
+  state.callT0 = Date.now(); tick(); clearInterval(state.timer); state.timer = setInterval(tick, 1000);
+  show("s-call"); caption(""); setStatus("Sam is calling…");
+  state.voice = "live"; state.reconnects = 0; state.stalledAt = 0; state.dropReason = null;
+  try { await startLive(); }
+  catch (e) {
+    stopLive(); clearInterval(state.timer); liveLog("AI rep start failed: " + e.message);
+    const k = $("coach-btn").closest(".ctl"); if (k) k.hidden = false;
+    state.ended = true; state.aiRep = null;
+    if (/^mic:.*(dismiss|denied|not ?allowed|permission)/i.test(e.message)) toast("Sam's call needs your microphone. When your browser asks, click Allow.", 10000);
+    else toast(`Sam's call didn't connect (${e.message}). Try again.`);
+    state.tab = "practice"; loadHome();
+  }
+}
+async function aiRepEnd(){
+  const pending = heardText(); stopListening(false);
+  state.ended = true; stopSpeaking(); clearInterval(state.timer);
+  if (live.ctx || live.ws) stopLive();
+  const k = $("coach-btn").closest(".ctl"); if (k) k.hidden = false;
+  const tx = state.transcript.filter((m) => m.text && m.text.trim()).map((m) => ({ role: m.role, text: m.text.trim() }));
+  if (pending) tx.push({ role: "rep", text: pending });
+  const persona = state.aiRep; state.aiRep = null;
+  if (!tx.some((m) => m.role === "farmer")) { state.tab = "practice"; return loadHome(); }
+  $("grading-art").innerHTML = Art.mascot("think", 110); $("grading").hidden = false;
+  try { renderAiRepScore(await api("/api/airep-score", { transcript: tx, persona }), tx); }
+  catch (e) { toast(e.message); renderAiRepScore(null, tx); }
+  finally { $("grading").hidden = true; }
+}
+function renderAiRepScore(r, tx){
+  const label = { pass: "Yes", partial: "Partly", miss: "No", na: "Didn't come up" };
+  const row = (x) => `<div class="airow"><span class="st ${esc(x.status)}">${esc(label[x.status] || x.status)}</span><span><b>${esc(x.label)}</b>${x.quote ? `<q>${esc(x.quote)}</q>` : ""}${x.note ? `<span class="nt">${esc(x.note)}</span>` : ""}</span></div>`;
+  $("airep-res-who").textContent = "[Test] - AI rep call · " + when(state.startedAt);
+  $("airep-sum").textContent = r ? r.summary : "The scorecard couldn't be made. The transcript is below.";
+  $("airep-items").innerHTML = r ? r.items.map(row).join("") : "";
+  $("airep-rules").innerHTML = r ? r.rules.map((x) => row({ ...x, quote: x.status === "miss" ? x.quote : "" })).join("") : "";
+  $("airep-log").innerHTML = ((r && r.transcript) || tx).map((m) => `<div class="msg ${m.role === "rep" ? "rep" : "farmer"}"><span class="who">${m.role === "rep" ? "You (grower)" : "Sam"}</span>${esc(m.text)}</div>`).join("");
+  show("s-airep");
+}
+$("airep-x").onclick = $("airep-done").onclick = () => { state.tab = "practice"; state.prView = "pick"; loadHome(); };
+$("airep-again").onclick = () => { state.tab = "practice"; state.prView = "airep"; loadHome(); };
 
 // Ending always asks first, so a stray tap or a pause never ends the call.
 $("end-btn").onclick = () => {
@@ -3580,6 +3695,7 @@ $("end-btn").onclick = () => {
   $("end-title").textContent = any ? "End the call and get graded?" : "Hang up?";
   $("end-sub").textContent = any ? "Only end when you're done. You'll get your score right after." : "You haven't said anything yet, so there's nothing to grade.";
   $("end-yes").textContent = any ? "End & grade" : "Hang up";
+  if (state.aiRep){ const sam = state.transcript.some((m)=>m.role==="farmer"); $("end-title").textContent = sam ? "End the call and score Sam?" : "Hang up?"; $("end-sub").textContent = sam ? "You'll see how Sam did right after. Nothing is saved." : "Sam hasn't said anything yet, so there's nothing to score."; $("end-yes").textContent = sam ? "End & score Sam" : "Hang up"; }
   $("end-art").innerHTML = Art.mascot("think", 72);
   $("end-sheet").hidden = false;
 };
@@ -3593,6 +3709,7 @@ $("end-no").onclick = () => { $("end-sheet").hidden = true; if (state.wasListeni
 $("end-yes").onclick = async () => {
   $("end-sheet").hidden = true;
   if (state.ended) return;
+  if (state.aiRep) return aiRepEnd();
   const pending = heardText(); stopListening(false);
   const cut = !pending && cutOffEnd(); // before stopLive, which clears the reconnecting flag
   state.ended = true; stopSpeaking(); clearInterval(state.timer);
@@ -3681,7 +3798,7 @@ function renderResults({ overall, grade, game, transcript, scene, at, checkpoint
   if (game && (game.unitComplete || overall >= 80)) confetti();
   say(`You scored ${overall}.${game && game.counted && game.points ? ` Plus ${game.points} points.` : ""} ${grade.spoken_summary}`, "coach");
 }
-$("again-btn").onclick = () => { if (state.realReview) return; stopSpeaking(); startCall(); };
+$("again-btn").onclick = () => { if (state.realReview) return; stopSpeaking(); state.aiRep = null; startCall(); };
 $("res-done").onclick = () => { if (state.mcReview){ state.mcReview = false; stopSpeaking(); show("s-mycalls"); return mcLoad(); } if (state.realReview){ stopSpeaking(); return openRealCalls(); } if (state.reviewing) return backFromReview(); stopSpeaking(); loadHome(); };
 
 // ---------------- Record a real call (Nov 25 2026) ----------------
