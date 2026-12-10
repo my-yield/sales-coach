@@ -1359,7 +1359,7 @@ function toTop(){
 // - on the voice page (?relay=1, opened from Apps Script so the mic works): messages to the Apps Script tab, which runs them
 const GAS = typeof google !== "undefined" && !!(google.script && google.script.run);
 const RELAY = !GAS && /[?&]relay=1/.test(location.search);
-const APP_VERSION = "vdcd6d2372a"; // stamped by appsscript/build.mjs
+const APP_VERSION = "vfb9db045a7"; // stamped by appsscript/build.mjs
 // The version in the address makes phones load a fresh copy instead of GitHub's 10-minute cache.
 const VOICE_PAGE = "https://my-yield.github.io/sales-coach/test/?relay=1&v=" + APP_VERSION;
 const VOICE_ORIGIN = "https://my-yield.github.io";
@@ -1370,7 +1370,7 @@ const HOME_LINK = "https://script.google.com/a/macros/empoweringfarmers.com/s/AK
 const homeKey = () => "sc_home" + location.pathname;
 const homeLink = () => store.get(homeKey()) || HOME_LINK;
 // relayWin is whichever Apps Script tab last said hello: the one that opened this page, or one opened by Reconnect.
-let relayPeer = null, relayWin = null, relaySeq = 0, relayAcks = false, relayVersion = "";
+let relayPeer = null, relayWin = null, relaySeq = 0, relayAcks = false, relayPings = false, relayVersion = "";
 // google.script.run failures are not network problems most of the time. Say what actually went wrong.
 function serverErrorText(err){
   const m = String((err && (err.message || err)) || "");
@@ -1447,11 +1447,52 @@ function relayLost(route){
     // How it went: no opener at all, or a closed one (the browser closed, reloaded or discarded the Apps Script tab).
     let how = "closed"; try { how = !window.opener ? "no-opener" : window.opener.closed ? "opener-closed" : relayWin && relayWin.closed ? "peer-closed" : "no-peer"; } catch {}
     const idle = relayOkAt ? Math.round((Date.now() - relayOkAt) / 1000) + "s" : "?";
-    try { const log = JSON.parse(store.get("sc_relaylog") || "[]"); log.push({ at: new Date().toISOString(), route: String(route || "").slice(0, 40) + " " + how + " idle " + idle }); store.set("sc_relaylog", JSON.stringify(log.slice(-10))); } catch {}
+    relayLog(String(route || "").slice(0, 40) + " " + how + " idle " + idle);
   }
-  showReconnect();
+  autoReconnect();
   const e = new Error(RELAY_LOST_MSG); e.relayLost = true; return e;
 }
+function relayLog(text){
+  try { const log = JSON.parse(store.get("sc_relaylog") || "[]"); log.push({ at: new Date().toISOString(), route: text }); store.set("sc_relaylog", JSON.stringify(log.slice(-10))); } catch {}
+}
+// ---- Automatic reconnect (Shane Head, #helpdesk Dec 10 2026) ----
+// Chrome puts the Sales Coach tab to sleep, or throws it away, while the rep is on this tab, and the call drops.
+// Reps can't be asked to change Chrome settings (Bryant), so this page reconnects by itself: it loads the Sales Coach
+// link in a hidden frame inside this tab (Chrome doesn't put the tab the rep is looking at to sleep) and carries on
+// through it. Requests that hadn't reached the coach yet are sent again once it's back. The rep only sees the
+// Reconnect bar if that doesn't work in time (for example a browser that blocks the hidden frame).
+const AUTO_RECONNECT_MS = window.SC_TEST_AUTO_MS || 25000;
+let autoTry = null, autoAt = 0, relayDead = null;
+const relayWaiters = [];
+function autoReconnect(){
+  if (!RELAY || autoTry || waitingForHome) return;
+  autoAt = Date.now();
+  const old = $("relay-host"); if (old) old.remove();
+  const f = document.createElement("iframe");
+  f.id = "relay-host"; f.title = "Sales Coach connection"; f.setAttribute("aria-hidden", "true"); f.tabIndex = -1;
+  f.style.cssText = "position:fixed;left:-10000px;top:0;width:10px;height:10px;border:0;opacity:0;pointer-events:none";
+  const link = homeLink(); f.src = link + (link.includes("?") ? "&" : "?") + "relayhost=1";
+  document.body.appendChild(f);
+  autoTry = setTimeout(() => {
+    autoTry = null;
+    if (!relayLostAt) return;
+    relayLog("auto reconnect failed after " + Math.round(AUTO_RECONNECT_MS / 1000) + "s");
+    showReconnect();
+    relayWaiters.splice(0).forEach((w) => w.no());
+  }, AUTO_RECONNECT_MS);
+}
+// Resolves when the coach is reachable again, rejects if the automatic reconnect gives up.
+function waitRelay(){
+  if (!relayLostAt) return Promise.resolve();
+  return new Promise((yes, no) => relayWaiters.push({ yes, no }));
+}
+function relayGone(){
+  let gone = !relayPeer || !relayWin || relayWin === relayDead;
+  try { gone = gone || relayWin.closed; } catch { gone = true; }
+  return gone;
+}
+// The Sales Coach tab is still there but asleep (it stopped answering): stop using it and reconnect.
+function relayAsleep(route){ relayDead = relayWin; return relayLost(route + " asleep"); }
 function showReconnect(msg){
   if (!RELAY) return;
   let b = $("relay-lost");
@@ -1472,9 +1513,18 @@ function showReconnect(msg){
 // when the next answer tries to save. Answers already given are kept on this device either way.
 if (RELAY) setInterval(() => {
   if (!relayPeer || relayLostAt || waitingForHome) return;
-  let gone = !relayWin; try { gone = gone || relayWin.closed; } catch { gone = true; }
-  if (gone) relayLost("watch");
+  if (relayGone()) relayLost("watch");
 }, 3000);
+// A sleeping tab isn't closed, so also check every 15 s that it still answers (only Sales Coach tabs that know how).
+let relayPingAt = 0;
+if (RELAY) setInterval(() => {
+  if (!relayPeer || !relayPings || relayLostAt || waitingForHome || document.visibilityState !== "visible" || relayGone()) return;
+  const id = "p" + (++relaySeq), win = relayWin;
+  relayPingAt = Date.now();
+  try { win.postMessage({ t: "sc-ping", id, exp: Date.now() + 4000 }, relayPeer); } catch { return; }
+  relayPongWait[id] = setTimeout(() => { delete relayPongWait[id]; if (relayWin === win && !relayLostAt) relayAsleep("ping"); }, 5000);
+}, 15000);
+const relayPongWait = {};
 // The voice page has no Sales Coach tab to work through (refreshed, or opened on its own).
 let waitingForHome = false;
 function showOpenHome(){
@@ -1489,9 +1539,14 @@ function showOpenHome(){
   };
 }
 function relayBack(){
+  const auto = !!autoTry;
   relayLostAt = 0;
-  if ($("relay-lost")) $("relay-lost").hidden = true;
-  toast("Reconnected.");
+  clearTimeout(autoTry); autoTry = null;
+  if (auto) relayLog("auto reconnected in " + Math.round((Date.now() - autoAt) / 1000) + "s");
+  const bar = $("relay-lost"); const barShown = bar && !bar.hidden;
+  if (bar) bar.hidden = true;
+  relayWaiters.splice(0).forEach((w) => w.yes());
+  if (!auto || barShown) toast("Reconnected.");
   flushRelayLog();
   const p = pendingLesson();
   if (p && L && L.lesson && L.lesson.id === p.body.lessonId && !$("s-lesson").hidden) finishLesson(); else sendPendingLesson();
@@ -1509,17 +1564,19 @@ function flushRelayLog(){
   api("/api/clientlog", { msg: "relay lost: " + log.map((x) => x.at.slice(11, 19) + " " + x.route).join(", ").slice(0, 260), ua: navigator.userAgent, v: APP_VERSION }).catch(() => {});
 }
 const relayWait = {};
-function relayCall(route, data){
+function relayCall(route, data, retried){
   return new Promise((resolve, reject) => {
-    let gone = !relayPeer || !relayWin;
-    try { gone = gone || relayWin.closed; } catch { gone = true; }
-    if (gone) return reject(relayLost(route));
+    // Not reachable: wait for the automatic reconnect, then send (the rep's request isn't lost).
+    const later = (err) => retried ? reject(err) : waitRelay().then(() => relayCall(route, data, true).then(resolve, reject), () => reject(err));
+    if (relayGone()) return later(relayLost(route));
     const id = ++relaySeq; relayWait[id] = resolve;
-    try { relayWin.postMessage({ t: "sc-call", id, route, data }, relayPeer); } catch { delete relayWait[id]; return reject(relayLost(route)); }
-    // An up-to-date Sales Coach tab answers "got it" right away. If it doesn't, the phone has frozen or closed that tab:
-    // say so in seconds instead of waiting minutes.
+    // exp: a tab that wakes up later drops this instead of running it, so sending it again can't do it twice.
+    try { relayWin.postMessage({ t: "sc-call", id, route, data, exp: Date.now() + 7000 }, relayPeer); } catch { delete relayWait[id]; return later(relayLost(route)); }
+    // An up-to-date Sales Coach tab answers "got it" right away. If it doesn't, the browser has frozen or closed that
+    // tab: reconnect and send it again in seconds instead of waiting minutes.
     if (relayAcks){
       relayAckWait[id] = setTimeout(() => { if (relayWait[id]){ delete relayWait[id]; delete relayAckWait[id];
+        if (!retried && relayPings) return later(relayAsleep(route));
         reject(new Error("Lost the connection to the Sales Coach tab (your phone may have put it to sleep). Switch to that tab for a second, come back here, and try again.")); } }, 8000);
     }
     // Grading can take a few minutes; Apps Script allows up to 6.
@@ -1530,10 +1587,11 @@ const relayAckWait = {};
 if (RELAY) window.addEventListener("message", (e) => {
   if (!GAS_PEER.test(e.origin) || !e.data) return;
   if (e.data.t === "sc-hello"){
-    let alive = false; try { alive = !!relayWin && !relayWin.closed && relayPeer === e.origin; } catch {}
+    let alive = false; try { alive = !!relayWin && !relayWin.closed && relayWin !== relayDead && relayPeer === e.origin; } catch {}
     if (alive && e.source !== relayWin) return; // already connected to a working tab
     const back = !!relayLostAt;
-    relayPeer = e.origin; relayWin = e.source; relayAcks = !!e.data.ack; relayVersion = String(e.data.v || "");
+    relayPeer = e.origin; relayWin = e.source; relayAcks = !!e.data.ack; relayPings = !!e.data.ping; relayVersion = String(e.data.v || "");
+    relayDead = null;
     try { e.source.postMessage({ t: "sc-joined" }, e.origin); } catch {}
     if (waitingForHome){ waitingForHome = false; googleBoot(); return; }
     if (back) relayBack();
@@ -1542,15 +1600,19 @@ if (RELAY) window.addEventListener("message", (e) => {
   }
   if (e.origin !== relayPeer) return;
   if (e.data.t === "sc-ack"){ clearTimeout(relayAckWait[e.data.id]); delete relayAckWait[e.data.id]; return; }
+  if (e.data.t === "sc-pong"){ clearTimeout(relayPongWait[e.data.id]); delete relayPongWait[e.data.id]; return; }
   if (e.data.t === "sc-reply") relayOkAt = Date.now();
   if (e.data.t === "sc-reply" && relayWait[e.data.id]){ const done = relayWait[e.data.id]; delete relayWait[e.data.id]; done(e.data.raw); }
 });
 // The Apps Script tab answers the voice page, only for the coach's own requests and only from the voice page's address.
 // Any coach request except Gabe's report page, so an Apps Script tab opened before an update still passes along new features.
+const GAS_HELLO = { t: "sc-hello", ack: true, ping: true, v: APP_VERSION };
 const RELAY_ALLOWED = (route) => /^\/api\/[a-z-]+$/.test(route) && !/^\/api\/report/.test(route); // the scores routes never go through the voice page
 if (GAS) window.addEventListener("message", (e) => {
   if (e.origin !== VOICE_ORIGIN || !e.data) return;
-  if (e.data.t === "sc-ready") return e.source.postMessage({ t: "sc-hello", ack: true, v: APP_VERSION }, e.origin);
+  if (e.data.exp && Date.now() > e.data.exp) return; // asked while this tab was asleep: the voice page has moved on
+  if (e.data.t === "sc-ready") return e.source.postMessage(GAS_HELLO, e.origin);
+  if (e.data.t === "sc-ping") return e.source.postMessage({ t: "sc-pong", id: e.data.id }, e.origin);
   if (e.data.t === "sc-joined"){ $("launch-msg").textContent = "Connected. Keep this tab open while you practice in the Sales Coach tab."; return; }
   if (e.data.t !== "sc-call") return;
   e.source.postMessage({ t: "sc-ack", id: e.data.id }, e.origin);
@@ -3991,7 +4053,10 @@ if (GAS){
   $("launch-here").onclick = googleBoot;
   // Opened by Reconnect on a voice page whose Apps Script tab was gone: connect straight back to it. If the browser
   // doesn't let us reach it, the rep taps Open Sales Coach and the new voice tab saves the waiting lesson.
-  try { const o = window.top.opener; if (o) o.postMessage({ t: "sc-hello", ack: true, v: APP_VERSION }, VOICE_ORIGIN); } catch {}
+  try { const o = window.top.opener; if (o) o.postMessage(GAS_HELLO, VOICE_ORIGIN); } catch {}
+  // Loaded hidden inside the voice page by its automatic reconnect: connect to that page. (On the normal Sales Coach
+  // tab the top page is Google's, so the browser drops this message.)
+  try { const anc = location.ancestorOrigins; if (!anc || Array.from(anc).includes(VOICE_ORIGIN)) window.top.postMessage(GAS_HELLO, VOICE_ORIGIN); } catch {}
   // Measure how often the browser throws this tab away in the background (it reloads when the rep comes back to it).
   let discarded = false; try { discarded = !!(document.wasDiscarded || window.top.document.wasDiscarded); } catch { discarded = !!document.wasDiscarded; }
   if (discarded) google.script.run.api("/api/clientlog", { msg: "apps script tab was discarded by the browser and reloaded", ua: navigator.userAgent, v: APP_VERSION });
